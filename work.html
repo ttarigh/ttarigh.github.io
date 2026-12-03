@@ -19,660 +19,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap"
     rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100%;
-      background-color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #000000;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* Redesigned Navigation Header with Dotted/Dashed Style & Flat Hidden Dropdown */
-    .site-header {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 1000;
-      pointer-events: auto;
-    }
-
-    .nav-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-brand-box {
-      background-color: #ffff00;
-      border: 3px dashed #000000;
-      padding: 6px 12px;
-      font-size: 16px;
-      font-weight: 400;
-      color: #000000;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      user-select: none;
-    }
-
-    .nav-brand-box:hover {
-      background-color: #ff5757;
-      color: #000000;
-    }
-
-    .nav-dropdown-trigger {
-      background-color: #ffffff;
-      border: 3px dashed #000000;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 400;
-      color: #000000;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      user-select: none;
-    }
-
-    .nav-dropdown-trigger:hover,
-    .nav-dropdown-trigger.is-active {
-      background-color: #000000;
-      color: #ffff00;
-    }
-
-    .trigger-arrow {
-      font-size: 11px;
-      transition: transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .nav-dropdown-trigger.is-active .trigger-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      width: 100%;
-      box-sizing: border-box;
-      background-color: #ffffff;
-      border: 3px dashed #000000;
-      box-shadow: none;
-      padding: 4px;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 1001;
-      animation: popInNav 0.15s ease-out;
-    }
-
-    .nav-dropdown-menu.is-open {
-      display: flex;
-    }
-
-    @keyframes popInNav {
-      0% {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .nav-menu-item {
-      display: block;
-      padding: 6px 12px;
-      border: 2px dashed transparent;
-      font-size: 15px;
-      font-weight: 400;
-      color: #000000;
-      text-decoration: none;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-    }
-
-    .nav-menu-item:hover {
-      border-color: #000000;
-    }
-
-    .nav-menu-item.item-art:hover {
-      background-color: #ff5757;
-      color: #000000;
-    }
-
-    .nav-menu-item.item-abt:hover {
-      background-color: #00ff66;
-      color: #000000;
-    }
-
-    .nav-menu-item.item-den:hover {
-      background-color: #ffff00;
-      color: #000000;
-    }
-
-    /* SCREEN 1: Hero / Statement Viewport */
-    .intro-screen {
-      width: 100vw;
-      height: 100vh;
-      min-height: 550px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
-      box-sizing: border-box;
-      position: relative;
-      background-color: #ffffff;
-      user-select: none;
-    }
-
-    .intro-content {
-      text-align: center;
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .intro-statement {
-      font-size: clamp(26px, 4vw, 46px);
-      font-weight: 500;
-      line-height: 1.32;
-      letter-spacing: -0.02em;
-      color: #000000;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .art-highlight-link {
-      color: #000000;
-      font-weight: 700;
-      text-decoration: none;
-      background-color: #ffff00;
-      border: 2px solid #000000;
-      padding: 0px 8px;
-      display: inline-block;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .art-highlight-link:hover {
-      background-color: #ff5757;
-      color: #ffffff;
-    }
-
-    .scroll-down-btn {
-      text-decoration: none;
-      color: #000000;
-      font-size: 48px;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .scroll-down-btn:hover {
-      transform: translateY(4px);
-      color: #ff5757;
-    }
-
-    /* SCREEN 2: Work Table of Contents & Feed Layout */
-    .work-section {
-      scroll-margin-top: 75px;
-      width: 100%;
-      margin: 0;
-      padding: 85px 40px 140px 20px;
-      box-sizing: border-box;
-    }
-
-    .anchor-target {
-      display: block;
-      position: relative;
-      top: -75px;
-      visibility: hidden;
-    }
-
-    .work-layout-grid {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 60px;
-      align-items: start;
-      position: relative;
-      max-width: 1650px;
-    }
-
-    /* Sticky Sidebar / Table of Contents stuck to left side under nav */
-    .work-sidebar {
-      position: sticky;
-      top: 85px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-height: calc(100vh - 105px);
-      padding-right: 8px;
-    }
-
-    .sidebar-bio {
-      font-size: 14px;
-      line-height: 1.45;
-      color: #222222;
-      padding-bottom: 14px;
-      border-bottom: 2px dashed #000000;
-    }
-
-    .sidebar-bio strong {
-      font-weight: 600;
-      color: #000000;
-    }
-
-    .toc-container {
-      overflow-y: auto;
-      flex: 1;
-      scrollbar-width: none;
-      /* Firefox */
-      -ms-overflow-style: none;
-      /* IE/Edge */
-    }
-
-    .toc-container::-webkit-scrollbar {
-      display: none;
-      /* Chrome, Safari, Opera */
-      width: 0;
-      height: 0;
-    }
-
-    .toc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .toc-link {
-      font-size: 13.5px;
-      line-height: 1.35;
-      color: #555555;
-      text-decoration: none;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 4px 6px;
-      margin-left: -6px;
-      border-left: 3px solid transparent;
-      transition: all 0.12s ease;
-    }
-
-    .toc-link .toc-num {
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-      color: #888888;
-      min-width: 22px;
-    }
-
-    .toc-link .toc-title {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toc-link:hover {
-      color: #000000;
-      background-color: #ffff00;
-    }
-
-    .toc-link.is-active {
-      color: #000000;
-      font-weight: 700;
-      background-color: #ffff00;
-      border-left: 3px solid #000000;
-      padding-left: 6px;
-      margin-left: -6px;
-    }
-
-    .toc-link.is-active .toc-num {
-      color: #000000;
-      font-weight: 700;
-    }
-
-    /* Right Project Feed */
-    .project-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 90px;
-    }
-
-    /* Disclaimer Note / iMessage Invisible Ink Banner */
-    .work-disclaimer-banner {
-      position: relative;
-      border: none;
-      background-color: transparent;
-      padding: 0;
-      font-size: 15px;
-      line-height: 1.5;
-      color: #ff0000;
-      font-weight: 300;
-      font-style: italic;
-      margin-bottom: -50px;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .invisible-ink-wrapper {
-      position: relative;
-      display: inline-block;
-      line-height: 1.5;
-    }
-
-    .invisible-ink-text {
-      display: inline-block;
-      margin: 0;
-      transition: filter 0.2s ease, opacity 0.2s ease;
-      filter: blur(5px);
-      opacity: 0.08;
-      user-select: none;
-    }
-
-    .work-disclaimer-banner:hover .invisible-ink-text,
-    .work-disclaimer-banner.is-revealed .invisible-ink-text {
-      filter: blur(0px);
-      opacity: 1;
-      user-select: text;
-    }
-
-    .invisible-ink-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      transition: opacity 0.2s ease;
-    }
-
-    .work-disclaimer-banner:hover .invisible-ink-canvas,
-    .work-disclaimer-banner.is-revealed .invisible-ink-canvas {
-      opacity: 0;
-    }
-
-    .rainbow-fancy {
-      font-style: italic;
-      font-weight: 1000;
-      font-size: 1.3em;
-      font-family: 'Playfair Display', Georgia, serif;
-      background: linear-gradient(90deg, #ea4335, #fabc05, #34a853, #4285f4, #a142f4, #ea4335);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowShift 4s linear infinite;
-      letter-spacing: 0.01em;
-      display: inline-block;
-      vertical-align: baseline;
-    }
-
-    @keyframes rainbowShift {
-      to {
-        background-position: 200% center;
-      }
-    }
-
-    .project-card {
-      scroll-margin-top: 90px;
-      border: 3px dashed #000000;
-      background-color: #ffffff;
-      padding: 32px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    /* Top Row of Project Card: Title + Category */
-    .project-header-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 20px;
-      align-items: baseline;
-      border-bottom: 2px dashed #000000;
-      padding-bottom: 14px;
-    }
-
-    .project-main-title {
-      font-size: clamp(22px, 2.5vw, 30px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: #000000;
-    }
-
-    .project-meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .project-category {
-      background-color: #ffff00;
-      color: #000000;
-      border: 2px solid #000000;
-      padding: 3px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .project-year {
-      color: #666666;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* Body Row: Description & Links on Left, Media on Right */
-    .project-body-row {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .project-info-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .project-description {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #222222;
-    }
-
-    .project-description p+p {
-      margin-top: 10px;
-    }
-
-    .project-description strong {
-      font-weight: 600;
-      color: #000000;
-    }
-
-    .project-description em {
-      font-size: 13px;
-      color: #555555;
-    }
-
-    .project-description ul {
-      margin-left: 20px;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .project-description a {
-      color: #0055ff;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .project-description a:hover {
-      background-color: #ffff00;
-      color: #000000;
-      text-decoration: none;
-    }
-
-    .project-action-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .project-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: #000000;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border: 2px solid #000000;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .project-action-btn:hover {
-      background-color: #0055ff;
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    /* Media Side */
-    .project-media-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .project-media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-    }
-
-    .project-media-grid.grid-2 {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .project-media-grid.single-item {
-      grid-template-columns: 1fr;
-    }
-
-    .project-media-grid.stacked {
-      grid-template-columns: 1fr !important;
-    }
-
-    .media-container {
-      border: none;
-      background-color: transparent;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .project-img {
-      width: 100%;
-      height: auto;
-      max-height: 420px;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Mobile & Responsive Adjustments */
-    @media (max-width: 1024px) {
-      .work-layout-grid {
-        grid-template-columns: 240px 1fr;
-        gap: 36px;
-      }
-
-      .project-body-row {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .project-card {
-        padding: 24px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .site-header {
-        top: 14px;
-        left: 14px;
-      }
-
-      .work-section {
-        padding: 80px 16px 80px;
-      }
-
-      .work-layout-grid {
-        display: block;
-      }
-
-      .work-sidebar {
-        display: none !important;
-      }
-
-      .project-feed {
-        gap: 50px;
-      }
-
-      .project-header-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .project-card {
-        padding: 18px;
-        gap: 18px;
-      }
-
-      .project-main-title {
-        font-size: 20px;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -809,10 +155,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/shader.gif" alt="ShaderVJ + Code Kunst" />
+                  <video class="project-img" src="images/work/shader.mp4" autoplay loop muted playsinline preload="metadata" aria-label="ShaderVJ + Code Kunst"></video>
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/codekunst.webp" alt="ShaderVJ + Code Kunst" />
+                  <img class="project-img" src="images/work/codekunst.webp" alt="ShaderVJ + Code Kunst" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -842,7 +188,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/paris.webp" alt="Paris Hitlon x Android" />
+                  <img class="project-img" src="images/work/paris.webp" alt="Paris Hitlon x Android" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -872,7 +218,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/nails.gif" alt="Nails x Gemini App" />
+                  <video class="project-img" src="images/work/nails.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Nails x Gemini App"></video>
                 </div>
               </div>
             </div>
@@ -905,7 +251,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/nanobanana.webp" alt="NanoBanana Chrome Extension" />
+                  <img class="project-img" src="images/work/nanobanana.webp" alt="NanoBanana Chrome Extension" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -930,7 +276,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/starquest.webp" alt="StartQuest Shotlist Manager for Maya Man" />
+                  <img class="project-img" src="images/work/starquest.webp" alt="StartQuest Shotlist Manager for Maya Man" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -955,10 +301,10 @@
             <div class="project-media-col">
               <div class="project-media-grid stacked">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/veovj.gif" alt="VeoVJ" />
+                  <video class="project-img" src="images/work/veovj.mp4" autoplay loop muted playsinline preload="metadata" aria-label="VeoVJ"></video>
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/veovj.webp" alt="VeoVJ" />
+                  <img class="project-img" src="images/work/veovj.webp" alt="VeoVJ" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -983,10 +329,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/whatsyourvibe.webp" alt="&quot;What&#x27;s Your Vibe?&quot; — Mainstage I/O Talk" />
+                  <img class="project-img" src="images/work/whatsyourvibe.webp" alt="&quot;What&#x27;s Your Vibe?&quot; — Mainstage I/O Talk" loading="lazy" decoding="async" />
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/whatsyourvibe2.webp" alt="&quot;What&#x27;s Your Vibe?&quot; — Mainstage I/O Talk" />
+                  <img class="project-img" src="images/work/whatsyourvibe2.webp" alt="&quot;What&#x27;s Your Vibe?&quot; — Mainstage I/O Talk" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1016,7 +362,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/canvas30.gif" alt="30 Days of Gemini Canvas" />
+                  <video class="project-img" src="images/work/canvas30.mp4" autoplay loop muted playsinline preload="metadata" aria-label="30 Days of Gemini Canvas"></video>
                 </div>
               </div>
             </div>
@@ -1049,10 +395,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/countdownclock.webp" alt="Countdowns Powered by Veo2 (I/O &amp; Cloud Next 2025)" />
+                  <img class="project-img" src="images/work/countdownclock.webp" alt="Countdowns Powered by Veo2 (I/O &amp; Cloud Next 2025)" loading="lazy" decoding="async" />
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/countdown.gif" alt="Countdowns Powered by Veo2 (I/O &amp; Cloud Next 2025)" />
+                  <video class="project-img" src="images/work/countdown.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Countdowns Powered by Veo2 (I/O &amp; Cloud Next 2025)"></video>
                 </div>
               </div>
             </div>
@@ -1077,7 +423,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/socialstrat.webp" alt="Gemini Social Strategy" />
+                  <img class="project-img" src="images/work/socialstrat.webp" alt="Gemini Social Strategy" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1110,10 +456,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/handspew.gif" alt="Gemini 2.0 Experiments @ Google Creative Lab" />
+                  <video class="project-img" src="images/work/handspew.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Gemini 2.0 Experiments @ Google Creative Lab"></video>
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/wordtocode.webp" alt="Gemini 2.0 Experiments @ Google Creative Lab" />
+                  <img class="project-img" src="images/work/wordtocode.webp" alt="Gemini 2.0 Experiments @ Google Creative Lab" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1146,10 +492,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/doomers.webp" alt="DOOMERS" />
+                  <img class="project-img" src="images/work/doomers.webp" alt="DOOMERS" loading="lazy" decoding="async" />
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/doomers2.webp" alt="DOOMERS" />
+                  <img class="project-img" src="images/work/doomers2.webp" alt="DOOMERS" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1179,7 +525,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/mesa.webp" alt="MESA" />
+                  <img class="project-img" src="images/work/mesa.webp" alt="MESA" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1209,7 +555,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/genweather.webp" alt="Google Deep Mind: GenWeather" />
+                  <img class="project-img" src="images/work/genweather.webp" alt="Google Deep Mind: GenWeather" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1239,7 +585,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/artechouse.webp" alt="ARTECHOUSE" />
+                  <img class="project-img" src="images/work/artechouse.webp" alt="ARTECHOUSE" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1269,7 +615,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/parsons.gif" alt="Visiting Professor: Parsons School of Design" />
+                  <video class="project-img" src="images/work/parsons.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Visiting Professor: Parsons School of Design"></video>
                 </div>
               </div>
             </div>
@@ -1294,10 +640,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/fcukers.webp" alt="FCUKERS: Govball, SXSW, Portolla Fest" />
+                  <img class="project-img" src="images/work/fcukers.webp" alt="FCUKERS: Govball, SXSW, Portolla Fest" loading="lazy" decoding="async" />
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/fcukers2.gif" alt="FCUKERS: Govball, SXSW, Portolla Fest" />
+                  <video class="project-img" src="images/work/fcukers2.mp4" autoplay loop muted playsinline preload="metadata" aria-label="FCUKERS: Govball, SXSW, Portolla Fest"></video>
                 </div>
               </div>
             </div>
@@ -1327,7 +673,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/chlomosexual.webp" alt="Chlomosexual Presents Parties" />
+                  <img class="project-img" src="images/work/chlomosexual.webp" alt="Chlomosexual Presents Parties" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1352,7 +698,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/ready1.webp" alt="Ready Companion" />
+                  <img class="project-img" src="images/work/ready1.webp" alt="Ready Companion" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1388,7 +734,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/aesthetic-computer.gif" alt="Aesthetic.Computer" />
+                  <video class="project-img" src="images/work/aesthetic-computer.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Aesthetic.Computer"></video>
                 </div>
               </div>
             </div>
@@ -1418,10 +764,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/us1.gif" alt="Uye Surana" />
+                  <video class="project-img" src="images/work/us1.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Uye Surana"></video>
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/us2.webp" alt="Uye Surana" />
+                  <img class="project-img" src="images/work/us2.webp" alt="Uye Surana" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1451,7 +797,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/iamb.gif" alt="IAMB Magazine" />
+                  <video class="project-img" src="images/work/iamb.mp4" autoplay loop muted playsinline preload="metadata" aria-label="IAMB Magazine"></video>
                 </div>
               </div>
             </div>
@@ -1481,7 +827,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/fliers.webp" alt="Pianos Residency" />
+                  <img class="project-img" src="images/work/fliers.webp" alt="Pianos Residency" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1511,7 +857,7 @@
             <div class="project-media-col">
               <div class="project-media-grid single-item">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/cybermatuta.gif" alt="Cyber Matuta" />
+                  <video class="project-img" src="images/work/cybermatuta.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Cyber Matuta"></video>
                 </div>
               </div>
             </div>
@@ -1541,10 +887,10 @@
             <div class="project-media-col">
               <div class="project-media-grid grid-2">
                 <div class="media-container">
-                  <img class="project-img" src="images/work/fit4U.gif" alt="Fit4U Solutions" />
+                  <video class="project-img" src="images/work/fit4U.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Fit4U Solutions"></video>
                 </div>
                 <div class="media-container">
-                  <img class="project-img" src="images/work/fit4u2.webp" alt="Fit4U Solutions" />
+                  <img class="project-img" src="images/work/fit4u2.webp" alt="Fit4U Solutions" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1554,491 +900,7 @@
       </main>
     </div>
   </section>
-
-  <script>
-    // Navigation Dropdown Logic
-    const navTrigger = document.getElementById('navTrigger');
-    const navMenu = document.getElementById('navMenu');
-
-    function toggleNavDropdown(e) {
-      if (e) e.stopPropagation();
-      const isOpen = navMenu.classList.toggle('is-open');
-      navTrigger.classList.toggle('is-active', isOpen);
-      navTrigger.setAttribute('aria-expanded', isOpen);
-    }
-
-    function closeNavDropdown() {
-      navMenu.classList.remove('is-open');
-      navTrigger.classList.remove('is-active');
-      navTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    navTrigger.addEventListener('click', toggleNavDropdown);
-
-    document.addEventListener('click', (e) => {
-      if (!navTrigger.contains(e.target) && !navMenu.contains(e.target)) {
-        closeNavDropdown();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeNavDropdown();
-      }
-    });
-
-    // Smooth Scroll for Hero button
-    const scrollDownBtn = document.getElementById('scrollDownBtn');
-    if (scrollDownBtn) {
-      scrollDownBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const workFeed = document.getElementById('work-feed');
-        if (workFeed) {
-          workFeed.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    }
-
-    // ============================================================
-    // GOOGLE SHEETS CONFIGURATION FOR WORK PROJECTS
-    // ============================================================
-    // Connects to tab "work" in your Google Sheet:
-    const GOOGLE_SHEET_ID_OR_URL = 'https://docs.google.com/spreadsheets/d/1_cWMuByNoaVtMNV8bSlZ0D_cg0EerDHAvXv5Ly07U8A/edit?gid=653353633#gid=653353633';
-    const GOOGLE_SHEET_TAB_NAME = 'work';
-
-    // Helper functions for formatting
-    function formatMarkdown(text) {
-      if (!text) return '';
-      // Escape HTML entities to prevent raw tag issues
-      let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      // Re-allow basic formatting
-      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-      const paragraphs = html.split(/\n\s*\n/).filter(p => p.trim());
-      if (paragraphs.length > 1) {
-        return paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
-      }
-      return `<p>${html.replace(/\n/g, '<br>')}</p>`;
-    }
-
-    function parseLinks(raw) {
-      if (!raw) return [];
-      const items = raw.split(/[\n|]/).map(s => s.trim()).filter(Boolean);
-      const links = [];
-      items.forEach(item => {
-        const mdMatch = item.match(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/);
-        if (mdMatch) {
-          links.push({ label: mdMatch[1], url: mdMatch[2] });
-          return;
-        }
-        const colonMatch = item.match(/^([^:]+):\s*(https?:\/\/.+)$/);
-        if (colonMatch) {
-          links.push({ label: colonMatch[1].trim(), url: colonMatch[2].trim() });
-          return;
-        }
-        const urlMatch = item.match(/https?:\/\/[^\s]+/);
-        if (urlMatch) {
-          links.push({ label: 'Open Link', url: urlMatch[0] });
-        }
-      });
-      return links;
-    }
-
-    function parseImages(raw) {
-      if (!raw) return [];
-      return raw.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
-    }
-
-    function slugify(text) {
-      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    }
-
-    let projectCards = [];
-    let tocLinks = [];
-    let tocContainer = null;
-
-    function renderProjects(projects) {
-      if (!projects || projects.length === 0) return;
-
-      const tocList = document.querySelector('.toc-list');
-      const projectFeed = document.querySelector('.project-feed');
-
-      let tocHtml = '';
-      let feedHtml = `
-        <!--
-        <div class="work-disclaimer-banner" role="note" title="Hover or tap to reveal secret note">
-          <div class="invisible-ink-wrapper">
-            <p class="invisible-ink-text">
-              BTW a lot of my work at the <span class="rainbow-fancy"> Google Creative Lab </span> is SECRET. This is just the work that had the legs to go public. Enjoy! Email me if ur thinking of something specific.
-            </p>
-            <canvas class="invisible-ink-canvas"></canvas>
-          </div>
-        </div>
-        -->
-      `;
-
-      projects.forEach((proj, idx) => {
-        const id = proj.id || slugify(proj.title || `project-${idx + 1}`);
-        const num = idx + 1;
-        const isFirst = idx === 0;
-
-        // TOC item
-        tocHtml += `<li><a href="#${id}" class="toc-link ${isFirst ? 'is-active' : ''}"><span class="toc-num">${num}.</span> <span class="toc-title">${proj.title}</span></a></li>`;
-
-        // Media items layout determination
-        const layout = (proj.mediaLayout || '').toLowerCase().trim();
-        let gridClass = 'project-media-grid';
-        if (layout === 'stacked' || layout === 'stack' || layout === 'vertical') {
-          gridClass = 'project-media-grid stacked';
-        } else if (layout === 'grid' || layout === 'side by side' || layout === 'horizontal' || layout === 'grid-2') {
-          gridClass = (proj.images && proj.images.length === 2) ? 'project-media-grid grid-2' : 'project-media-grid';
-        } else if (!proj.images || proj.images.length <= 1) {
-          gridClass = 'project-media-grid single-item';
-        } else {
-          // Default for 2 images is side-by-side grid
-          gridClass = (proj.images.length === 2) ? 'project-media-grid grid-2' : 'project-media-grid';
-        }
-
-        let mediaHtml = '';
-        if (proj.images && proj.images.length > 0) {
-          proj.images.forEach(imgSrc => {
-            mediaHtml += `<div class="media-container"><img class="project-img" src="${imgSrc}" alt="${proj.title}" /></div>`;
-          });
-        }
-
-        // Action links
-        let linksHtml = '';
-        if (proj.links && proj.links.length > 0) {
-          linksHtml = '<div class="project-action-links">';
-          proj.links.forEach(link => {
-            linksHtml += `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="project-action-btn">${link.label} &rarr;</a>`;
-          });
-          linksHtml += '</div>';
-        }
-
-        // Project Card
-        feedHtml += `
-        <article class="project-card" id="${id}">
-          <div class="project-header-row">
-            <h2 class="project-main-title">${proj.title}</h2>
-            <div class="project-meta-pill">
-              ${proj.category ? `<span class="project-category">${proj.category}</span>` : ''}
-              ${proj.year ? `<span class="project-year">${proj.year}</span>` : ''}
-            </div>
-          </div>
-          <div class="project-body-row">
-            <div class="project-info-col">
-              <div class="project-description">
-                ${formatMarkdown(proj.description)}
-              </div>
-              ${linksHtml}
-            </div>
-            <div class="project-media-col">
-              <div class="${gridClass}">
-                ${mediaHtml}
-              </div>
-            </div>
-          </div>
-        </article>`;
-      });
-
-      if (tocList) tocList.innerHTML = tocHtml;
-      if (projectFeed) projectFeed.innerHTML = feedHtml;
-
-      initScrollSpy();
-      initInvisibleInk();
-    }
-
-    function parseCSV(text) {
-      const p = [];
-      let row = [''];
-      let inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        const next = text[i + 1];
-        if (c === '"') {
-          if (inQuotes && next === '"') {
-            row[row.length - 1] += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (c === ',' && !inQuotes) {
-          row.push('');
-        } else if ((c === '\r' || c === '\n') && !inQuotes) {
-          if (c === '\r' && next === '\n') i++;
-          p.push(row);
-          row = [''];
-        } else {
-          row[row.length - 1] += c;
-        }
-      }
-      if (row.length > 1 || row[0] !== '') {
-        p.push(row);
-      }
-      return p;
-    }
-
-    function parseCsvProjects(csvText) {
-      const rows = parseCSV(csvText);
-      if (!rows || rows.length < 2) return [];
-
-      let headers = rows[0].map(h => h.toLowerCase().trim());
-      let titleIdx = headers.findIndex(h => h.includes('title') || h.includes('name') || h.includes('project'));
-      let catIdx = headers.findIndex(h => h.includes('category') || h.includes('type') || h.includes('tag'));
-      let yearIdx = headers.findIndex(h => h.includes('year') || h.includes('date'));
-      let descIdx = headers.findIndex(h => h.includes('desc') || h.includes('detail') || h.includes('text') || h.includes('body') || h.includes('info'));
-      let layoutIdx = headers.findIndex(h => h.includes('layout') || h.includes('style') || h === 'media layout');
-      let imgIdx = headers.findIndex(h => (h.includes('image') || h.includes('img') || h.includes('pic') || h.includes('gif') || h === 'media') && !h.includes('layout'));
-      let linkIdx = headers.findIndex(h => h.includes('link') || h.includes('url') || h.includes('href') || h.includes('action'));
-
-      if (titleIdx === -1) titleIdx = 0;
-      if (catIdx === -1) catIdx = 1;
-      if (yearIdx === -1) yearIdx = 2;
-      if (descIdx === -1) descIdx = 3;
-      if (imgIdx === -1) imgIdx = 4;
-      if (linkIdx === -1) linkIdx = 5;
-      if (layoutIdx === -1) layoutIdx = 6;
-
-      const projects = [];
-      rows.slice(1).forEach(r => {
-        const title = (r[titleIdx] || '').trim();
-        if (!title) return;
-        const category = (r[catIdx] || '').trim();
-        const year = (r[yearIdx] || '').trim();
-        const description = (r[descIdx] || '').trim();
-        const imagesRaw = (r[imgIdx] || '').trim();
-        const linksRaw = (r[linkIdx] || '').trim();
-        const mediaLayout = (r[layoutIdx] || 'grid').trim();
-
-        projects.push({
-          id: slugify(title),
-          title,
-          category,
-          year,
-          description,
-          images: parseImages(imagesRaw),
-          links: parseLinks(linksRaw),
-          mediaLayout
-        });
-      });
-      return projects;
-    }
-
-    function loadGoogleSheetProjects() {
-      if (!GOOGLE_SHEET_ID_OR_URL) return;
-
-      let sheetId = GOOGLE_SHEET_ID_OR_URL.trim();
-      const match = sheetId.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (match && match[1]) {
-        sheetId = match[1];
-      }
-
-      let gid = '';
-      const gidMatch = GOOGLE_SHEET_ID_OR_URL.match(/[?#&]gid=([0-9]+)/);
-      if (gidMatch && gidMatch[1]) {
-        gid = gidMatch[1];
-      }
-
-      let tabName = GOOGLE_SHEET_TAB_NAME || 'work';
-      let exportUrl = gid
-        ? `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}&t=${Date.now()}`
-        : `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&t=${Date.now()}`;
-
-      fetch(exportUrl)
-        .then(response => {
-          if (!response.ok) throw new Error('Primary export response not ok');
-          return response.text();
-        })
-        .then(text => {
-          const projects = parseCsvProjects(text);
-          if (projects && projects.length > 0) {
-            renderProjects(projects);
-          }
-        })
-        .catch(() => {
-          let gvizUrl = gid
-            ? `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}&t=${Date.now()}`
-            : `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&t=${Date.now()}`;
-          fetch(gvizUrl)
-            .then(res => res.text())
-            .then(text => {
-              const projects = parseCsvProjects(text);
-              if (projects && projects.length > 0) {
-                renderProjects(projects);
-              }
-            })
-            .catch(err => {
-              console.log('Using default static work markup:', err);
-            });
-        });
-    }
-
-    // ScrollSpy
-    function updateActiveToc() {
-      if (projectCards.length === 0) return;
-      const viewportReadingLine = window.innerHeight * 0.45;
-      let bestCard = projectCards[0];
-      let minDistance = Infinity;
-
-      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 60)) {
-        bestCard = projectCards[projectCards.length - 1];
-      } else {
-        for (let i = 0; i < projectCards.length; i++) {
-          const card = projectCards[i];
-          const rect = card.getBoundingClientRect();
-
-          if (rect.top <= viewportReadingLine && rect.bottom >= viewportReadingLine) {
-            bestCard = card;
-            break;
-          }
-
-          const cardCenter = (rect.top + rect.bottom) / 2;
-          const dist = Math.abs(cardCenter - viewportReadingLine);
-          if (dist < minDistance) {
-            minDistance = dist;
-            bestCard = card;
-          }
-        }
-      }
-
-      const activeCardId = bestCard ? bestCard.id : '';
-
-      tocLinks.forEach((link) => {
-        const href = link.getAttribute('href').substring(1);
-        if (href === activeCardId) {
-          link.classList.add('is-active');
-          if (tocContainer) {
-            const linkTop = link.offsetTop;
-            const containerHeight = tocContainer.clientHeight;
-            if (linkTop < tocContainer.scrollTop || linkTop > tocContainer.scrollTop + containerHeight - 40) {
-              tocContainer.scrollTo({
-                top: linkTop - containerHeight / 2,
-                behavior: 'smooth'
-              });
-            }
-          }
-        } else {
-          link.classList.remove('is-active');
-        }
-      });
-    }
-
-    // ============================================================
-    // iMessage "Invisible Ink" Sparkling Particle System
-    // ============================================================
-    let invisibleInkAnimId = null;
-
-    function initInvisibleInk() {
-      if (invisibleInkAnimId) {
-        cancelAnimationFrame(invisibleInkAnimId);
-        invisibleInkAnimId = null;
-      }
-
-      const banner = document.querySelector('.work-disclaimer-banner');
-      if (!banner) return;
-
-      const canvas = banner.querySelector('.invisible-ink-canvas');
-      if (!canvas) return;
-
-      const ctx = canvas.getContext('2d');
-      let width = 0, height = 0;
-      let particles = [];
-      let isHovered = false;
-
-      function resize() {
-        const rect = banner.getBoundingClientRect();
-        width = Math.max(100, Math.ceil(rect.width));
-        height = Math.max(24, Math.ceil(rect.height));
-        canvas.width = width * (window.devicePixelRatio || 1);
-        canvas.height = height * (window.devicePixelRatio || 1);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
-        createParticles();
-      }
-
-      function createParticles() {
-        // High-density microscopic sand grains (iMessage authentic feel)
-        const count = Math.min(4500, Math.max(1500, Math.floor((width * height) * 0.22)));
-        particles = [];
-        const colors = ['#ff0000', '#ee0000', '#d60000', '#ff1a1a', '#ff3333', '#cc0000', '#ff4d4d', '#ffffff'];
-
-        for (let i = 0; i < count; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: Math.random() * 0.75 + 0.45,
-            alpha: Math.random() * 0.5 + 0.5,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            flickerPhase: Math.random() * Math.PI * 2,
-            flickerSpeed: Math.random() * 8 + 4
-          });
-        }
-      }
-
-      let time = 0;
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        if (!isHovered && !banner.classList.contains('is-revealed')) {
-          time += 0.05;
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-
-            // Microscopic localized jitter (no floating/drifting)
-            const jx = (Math.random() - 0.5) * 0.4;
-            const jy = (Math.random() - 0.5) * 0.4;
-
-            const alpha = p.alpha * (0.4 + 0.6 * Math.sin(time * p.flickerSpeed + p.flickerPhase));
-            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-            ctx.fillStyle = p.color;
-
-            // Crisp micro sand dots
-            ctx.fillRect(p.x + jx, p.y + jy, p.size, p.size);
-          }
-        }
-
-        invisibleInkAnimId = requestAnimationFrame(animate);
-      }
-
-      banner.addEventListener('mouseenter', () => { isHovered = true; });
-      banner.addEventListener('mouseleave', () => { isHovered = false; });
-      banner.addEventListener('click', () => { banner.classList.toggle('is-revealed'); });
-
-      window.addEventListener('resize', resize);
-      resize();
-      animate();
-    }
-
-    function initScrollSpy() {
-      projectCards = Array.from(document.querySelectorAll('.project-card'));
-      tocLinks = Array.from(document.querySelectorAll('.toc-link'));
-      tocContainer = document.querySelector('.toc-container');
-      updateActiveToc();
-    }
-
-    window.addEventListener('scroll', updateActiveToc, { passive: true });
-    window.addEventListener('resize', updateActiveToc, { passive: true });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      initScrollSpy();
-      initInvisibleInk();
-      // // loadGoogleSheetProjects(); // Content pre-rendered statically // Content pre-rendered statically
-    });
-
-    window.addEventListener('load', () => {
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          setTimeout(() => {
-            target.scrollIntoView({ behavior: 'auto' });
-            updateActiveToc();
-          }, 50);
-        }
-      }
-    });
-  </script>
+  <script type="module" src="/src/scripts/work.js"></script>
 </body>
 
 </html>

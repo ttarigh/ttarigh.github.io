@@ -19,676 +19,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: #261c18;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100%;
-      background-color: #261c18;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #ffffff;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-      overflow-y: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar,
-    *::-webkit-scrollbar {
-      display: none;
-      width: 0 !important;
-      height: 0 !important;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    /* Fixed Navigation Header (Borderless for this page) */
-    .site-header {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 1000;
-      pointer-events: auto;
-    }
-
-    .nav-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-brand-box {
-      background-color: #ffff00;
-      border: none;
-      padding: 6px 14px;
-      font-size: 16px;
-      font-weight: 400;
-      color: #000000;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      user-select: none;
-    }
-
-    .nav-brand-box:hover {
-      background-color: #ff5757;
-      color: #000000;
-    }
-
-    .nav-dropdown-trigger {
-      background-color: #ffffff;
-      border: none;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 400;
-      color: #000000;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      user-select: none;
-    }
-
-    .nav-dropdown-trigger:hover,
-    .nav-dropdown-trigger.is-active {
-      background-color: #000000;
-      color: #ffff00;
-    }
-
-    .trigger-arrow {
-      font-size: 11px;
-      transition: transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .nav-dropdown-trigger.is-active .trigger-arrow {
-      transform: rotate(180deg);
-    }
-
-    .nav-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      width: 100%;
-      box-sizing: border-box;
-      background-color: #000000;
-      border: none;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-      padding: 4px;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 1001;
-      animation: popInNav 0.15s ease-out;
-    }
-
-    .nav-dropdown-menu.is-open {
-      display: flex;
-    }
-
-    @keyframes popInNav {
-      0% {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .nav-menu-item {
-      display: block;
-      padding: 6px 12px;
-      border: none;
-      font-size: 15px;
-      font-weight: 400;
-      color: #ffffff;
-      text-decoration: none;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .nav-menu-item:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .nav-menu-item.item-work:hover {
-      background-color: #0055ff;
-      color: #ffffff;
-    }
-
-    .nav-menu-item.item-abt:hover {
-      background-color: #00ff66;
-      color: #000000;
-    }
-
-    .nav-menu-item.item-den:hover {
-      background-color: #ffff00;
-      color: #000000;
-    }
-
-    /* =========================================================================
-       HERO SPLASH SCREEN
-       ========================================================================= */
-    .art-hero-splash {
-      position: relative;
-      width: 100vw;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-start;
-      padding: 100px 48px 120px 48px;
-      box-sizing: border-box;
-      overflow: hidden;
-      background-color: #000000;
-    }
-
-    .art-hero-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: url('images/art/art_splash.webp');
-      background-size: cover;
-      background-position: 0% 26%;
-      background-repeat: no-repeat;
-      z-index: 1;
-    }
-
-    .art-hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 40% 60%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 100%);
-      z-index: 2;
-    }
-
-    .art-hero-content {
-      position: relative;
-      z-index: 3;
-      max-width: 1300px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .art-hero-title {
-      color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(48px, 8.5vw, 112px);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.015em;
-      margin: 0;
-      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.7);
-      user-select: none;
-    }
-
-    .hero-title-line {
-      display: block;
-      white-space: nowrap;
-    }
-
-    .hero-title-line span {
-      display: inline-block;
-      visibility: hidden;
-    }
-
-    .art-hero-arrow {
-      display: inline-block;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: clamp(48px, 8.5vw, 112px);
-      font-weight: 300;
-      line-height: 1;
-      cursor: pointer;
-      pointer-events: auto;
-      margin-left: 10px;
-      transform: translateY(0.12em);
-      transition: color 0.15s ease, transform 0.15s ease, opacity 0.2s ease;
-      will-change: opacity, transform;
-      vertical-align: baseline;
-    }
-
-    .art-hero-arrow:hover {
-      color: #ffff00;
-      transform: translateY(0.18em);
-    }
-
-    /* Floating Letters Stage (Fixed to Viewport for high-performance GPU transforms) */
-    .art-letter-stage {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 99;
-    }
-
-    .art-morph-char {
-      position: fixed;
-      top: 0;
-      left: 0;
-      display: inline-block;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      transform-origin: top left;
-      will-change: transform, opacity;
-      user-select: none;
-      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.7);
-      line-height: 1;
-      margin: 0;
-      padding: 0;
-    }
-
-    /* =========================================================================
-       CHOCOLATE BROWN ART PROJECTS SECTION & BLURB
-       ========================================================================= */
-    .art-projects-section {
-      position: relative;
-      background-color: #261c18;
-      color: #ffffff;
-      min-height: 100vh;
-      padding: 60px 48px 140px 48px;
-      box-sizing: border-box;
-      z-index: 10;
-    }
-
-    .table-wrapper {
-      max-width: 1300px;
-      width: 100%;
-      margin: 0 auto;
-      overflow-x: hidden;
-    }
-
-    /* Statement Blob Card right above the list of projects */
-    .art-blurb-wrapper {
-      width: 100%;
-      margin-bottom: 48px;
-    }
-
-    .art-blob-card {
-      position: relative;
-      background-color: transparent;
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      border-radius: 28px 36px 24px 40px / 36px 24px 40px 28px;
-      padding: 32px 38px;
-      box-shadow: none;
-      overflow: hidden;
-    }
-
-    .art-blob-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .art-blurb-text {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(18px, 2.2vw, 24px);
-      line-height: 1.55;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      margin: 0;
-    }
-
-    .blurb-target-lead {
-      display: inline;
-      font-weight: 400;
-      color: #ffffff;
-    }
-
-    .blurb-target-lead span {
-      display: inline-block;
-      visibility: hidden;
-    }
-
-    .blurb-remaining-text {
-      display: inline;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.85);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .blurb-remaining-text.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .blurb-cv-link {
-      color: #0055ff;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 400;
-      transition: color 0.15s ease;
-    }
-
-    .blurb-cv-link:hover {
-      color: #ff5757;
-    }
-
-    /* =========================================================================
-       CHOCOLATE BROWN ART PROJECTS SECTION
-       ========================================================================= */
-    .art-projects-section {
-      position: relative;
-      background-color: #261c18;
-      color: #ffffff;
-      min-height: 100vh;
-      padding: 70px 48px 140px 48px;
-      box-sizing: border-box;
-      z-index: 10;
-    }
-
-    .table-wrapper {
-      max-width: 1300px;
-      width: 100%;
-      margin: 0 auto;
-      overflow-x: hidden;
-    }
-
-    .projects-table {
-      width: 100%;
-      border-collapse: collapse;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .projects-table td {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 14px 0;
-      text-align: left;
-      vertical-align: top;
-      font-size: 16px;
-    }
-
-    .col-project {
-      width: 65%;
-      padding-left: 24px !important;
-      font-weight: 400;
-    }
-
-    .col-category {
-      width: 20%;
-      text-align: left;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .col-year {
-      width: 15%;
-      text-align: right;
-      padding-right: 24px !important;
-      color: rgba(255, 255, 255, 0.7);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-    }
-
-    .project-row {
-      cursor: crosshair;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .project-row:hover {
-      background-color: #0055ff;
-      color: #ffffff;
-    }
-
-    .project-row:hover .col-project {
-      font-style: italic;
-    }
-
-    .project-row:hover .col-category,
-    .project-row:hover .col-year {
-      color: #ffffff;
-    }
-
-    .project-row.active-row {
-      background-color: #0055ff;
-      color: #ffffff;
-      border-bottom: none;
-    }
-
-    .project-row.active-row .col-project {
-      font-style: italic;
-    }
-
-    .project-row.active-row .col-category,
-    .project-row.active-row .col-year {
-      color: #ffffff;
-    }
-
-    /* Lab / Den Link Row */
-    .lab-link-row {
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .lab-link-row:hover {
-      background-color: #0055ff;
-      color: #ffffff;
-    }
-
-    .lab-link-row:hover .col-project {
-      font-style: italic;
-    }
-
-    /* Project Details Accordion */
-    .project-details {
-      display: none;
-      background-color: #1d1512;
-    }
-
-    .project-details td {
-      padding: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .details-container {
-      padding: 32px 28px 44px;
-      overflow: hidden;
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .details-info {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .details-description {
-      font-size: 16px;
-      line-height: 1.55;
-      color: #ffffff;
-    }
-
-    .details-body {
-      font-size: 15px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .details-body p {
-      margin-bottom: 14px;
-    }
-
-    .details-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .details-description a,
-    .details-body a {
-      color: #ffff00;
-      text-decoration: underline;
-      transition: color 0.15s ease;
-    }
-
-    .details-description a:hover,
-    .details-body a:hover {
-      color: #ff5757;
-    }
-
-    .details-link {
-      display: inline-block;
-      margin-top: 10px;
-      color: #ffff00;
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-      border-bottom: 2px solid #ffff00;
-      padding-bottom: 2px;
-      align-self: flex-start;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .details-link:hover {
-      color: #ff5757;
-      border-color: #ff5757;
-    }
-
-    .details-images {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .details-images img {
-      max-width: 100%;
-      max-height: 520px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 0 !important;
-    }
-
-    /* Floating Image Preview Stage */
-    .image-stage {
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 1000;
-    }
-
-    .image-stage img {
-      position: absolute;
-      width: 320px;
-      height: auto;
-      max-height: 320px;
-      object-fit: contain;
-      opacity: 0;
-      transition: opacity 0.15s ease;
-      pointer-events: none;
-      transform: translate(-50%, -100%);
-    }
-
-    .image-stage img.visible {
-      opacity: 1;
-    }
-
-    /* Mobile screens */
-    @media (max-width: 768px) {
-      .site-header {
-        top: 14px;
-        left: 14px;
-      }
-
-      .art-hero-splash {
-        padding: 80px 20px 60px 20px;
-      }
-
-      .art-hero-title {
-        font-size: clamp(38px, 12vw, 68px);
-        line-height: 1.08;
-      }
-
-      .art-hero-bg {
-        background-position: center top;
-        background-size: cover;
-      }
-
-      .art-blurb-wrapper {
-        margin-bottom: 36px;
-      }
-
-      .art-blob-card {
-        padding: 26px 20px;
-        border-radius: 24px 32px 22px 34px / 32px 22px 34px 24px;
-      }
-
-      .art-blurb-text {
-        font-size: clamp(16px, 4.2vw, 20px);
-        line-height: 1.5;
-      }
-
-      .art-projects-section {
-        padding: 40px 16px 80px 16px;
-      }
-
-      .col-category {
-        display: none;
-      }
-
-      .col-project {
-        width: 75%;
-        padding-left: 14px !important;
-        font-size: 15px;
-      }
-
-      .col-year {
-        width: 25%;
-        padding-right: 14px !important;
-      }
-
-      .details-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .details-images {
-        order: -1;
-      }
-
-      .details-container {
-        padding: 20px 14px 28px;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -778,7 +108,7 @@
                       my selfies</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/everyday.webp" alt="everyday.tina.zone" />
+                    <img src="images/art/everyday.webp" alt="everyday.tina.zone" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -810,7 +140,7 @@
                       heard of AI?</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/aipuritytest.webp" alt="☆ AI Purity Test" />
+                    <img src="images/art/aipuritytest.webp" alt="☆ AI Purity Test" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -843,7 +173,7 @@
                       Deep Breath</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/100-deep-breaths.webp" alt="100 Deep Breaths" />
+                    <img src="images/art/100-deep-breaths.webp" alt="100 Deep Breaths" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -879,7 +209,7 @@
                       Rithm.Love</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/rithm.webp" alt="☆ Rithm.Love" />
+                    <img src="images/art/rithm.webp" alt="☆ Rithm.Love" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -916,7 +246,7 @@
                       rel="noopener">What does your husband look like?</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/whatdoesmyhusbandlooklike.webp" alt="What does my Husband Look Like?" />
+                    <img src="images/art/whatdoesmyhusbandlooklike.webp" alt="What does my Husband Look Like?" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -956,7 +286,7 @@
                       Fumbling....</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/fumble.webp" alt="Fumble Dating" />
+                    <img src="images/art/fumble.webp" alt="Fumble Dating" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -987,7 +317,7 @@
                       Your Luck</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/say-one-more-thing.webp" alt="☆ Say One More Thing" />
+                    <img src="images/art/say-one-more-thing.webp" alt="☆ Say One More Thing" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1022,7 +352,7 @@
                       Vitamins</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/supervitamin.webp" alt="SuperVitamin" />
+                    <img src="images/art/supervitamin.webp" alt="SuperVitamin" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1057,7 +387,7 @@
                       class="details-link" target="_blank" rel="noopener">ENTER HERE</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/enter.webp" alt="Enter Here" />
+                    <img src="images/art/enter.webp" alt="Enter Here" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1086,7 +416,7 @@
                       class="details-link" target="_blank" rel="noopener">Watch the Reel!</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/fbmirrors.webp" alt="Facebook Marketplace Mirrors" />
+                    <img src="images/art/fbmirrors.webp" alt="Facebook Marketplace Mirrors" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1116,7 +446,7 @@
                       with Me</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/engagewithme.webp" alt="Engage with Me" />
+                    <img src="images/art/engagewithme.webp" alt="Engage with Me" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1145,7 +475,7 @@
                       Test</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/happy.webp" alt="Happy Test" />
+                    <img src="images/art/happy.webp" alt="Happy Test" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1173,7 +503,7 @@
                       class="details-link" target="_blank" rel="noopener">Learn More</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/scanartist.webp" alt="☆ Scan Artist" />
+                    <img src="images/art/scanartist.webp" alt="☆ Scan Artist" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1202,7 +532,7 @@
                       rel="noopener">Read my Diary</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/distance-source.webp" alt="Distance From Source" />
+                    <img src="images/art/distance-source.webp" alt="Distance From Source" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1232,7 +562,7 @@
                       Show!</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/couch.webp" alt="Ru and Ashe: an HTML Play about Love" />
+                    <img src="images/art/couch.webp" alt="Ru and Ashe: an HTML Play about Love" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1263,7 +593,7 @@
                       shrine!</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/worship.webp" alt="Worship Me: A Shareable Digital Shrine" />
+                    <img src="images/art/worship.webp" alt="Worship Me: A Shareable Digital Shrine" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1290,7 +620,7 @@
                       Meter</a>
                   </div>
                   <div class="details-images">
-                    <img src="images/art/lovemeter.webp" alt="Love Meter" />
+                    <img src="images/art/lovemeter.webp" alt="Love Meter" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -1305,646 +635,7 @@
       </table>
     </div>
   </section>
-
-  <script>
-    // Navigation Dropdown Logic
-    const navTrigger = document.getElementById('navTrigger');
-    const navMenu = document.getElementById('navMenu');
-
-    function toggleNavDropdown(e) {
-      if (e) e.stopPropagation();
-      const isOpen = navMenu.classList.toggle('is-open');
-      navTrigger.classList.toggle('is-active', isOpen);
-      navTrigger.setAttribute('aria-expanded', isOpen);
-    }
-
-    function closeNavDropdown() {
-      navMenu.classList.remove('is-open');
-      navTrigger.classList.remove('is-active');
-      navTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    navTrigger.addEventListener('click', toggleNavDropdown);
-
-    document.addEventListener('click', (e) => {
-      if (!navTrigger.contains(e.target) && !navMenu.contains(e.target)) {
-        closeNavDropdown();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeNavDropdown();
-      }
-    });
-
-    // ============================================================
-    // GOOGLE SHEETS CMS CONFIGURATION FOR ART PROJECTS
-    // ============================================================
-    const GOOGLE_SHEET_ID_OR_URL = 'https://docs.google.com/spreadsheets/d/1_cWMuByNoaVtMNV8bSlZ0D_cg0EerDHAvXv5Ly07U8A/edit?gid=960020960#gid=960020960';
-    const GOOGLE_SHEET_TAB_NAME = 'art';
-
-    function formatMarkdown(text) {
-      if (!text) return '';
-      let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-      return html;
-    }
-
-    function parseLinks(raw) {
-      if (!raw) return [];
-      const items = raw.split(/[\n|]/).map(s => s.trim()).filter(Boolean);
-      const links = [];
-      items.forEach(item => {
-        const mdMatch = item.match(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/);
-        if (mdMatch) {
-          links.push({ label: mdMatch[1], url: mdMatch[2] });
-          return;
-        }
-        const colonMatch = item.match(/^([^:]+):\s*(https?:\/\/.+)$/);
-        if (colonMatch) {
-          links.push({ label: colonMatch[1].trim(), url: colonMatch[2].trim() });
-          return;
-        }
-        const urlMatch = item.match(/https?:\/\/[^\s]+/);
-        if (urlMatch) {
-          links.push({ label: 'Open Link', url: urlMatch[0] });
-        }
-      });
-      return links;
-    }
-
-    function parseImages(raw) {
-      if (!raw) return [];
-      return raw.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
-    }
-
-    function slugify(text) {
-      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    }
-
-    function bindArtTableEvents() {
-      const projectRows = document.querySelectorAll('.project-row');
-      const imageStage = document.querySelector('.image-stage');
-      const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      let isAnyProjectExpanded = false;
-
-      // Mouse-follow preview image for desktop
-      if (!isMobile && imageStage) {
-        imageStage.innerHTML = '';
-        const previewImage = document.createElement('img');
-        imageStage.appendChild(previewImage);
-
-        projectRows.forEach(row => {
-          row.addEventListener('mouseenter', function () {
-            if (isAnyProjectExpanded) return;
-            const imgPath = this.getAttribute('data-preview-image');
-            if (imgPath) {
-              previewImage.src = imgPath;
-              previewImage.classList.add('visible');
-            }
-          });
-
-          row.addEventListener('mousemove', function (e) {
-            if (isAnyProjectExpanded) return;
-            if (previewImage.classList.contains('visible')) {
-              previewImage.style.left = e.clientX + 'px';
-              previewImage.style.top = e.clientY + 'px';
-            }
-          });
-
-          row.addEventListener('mouseleave', function () {
-            previewImage.classList.remove('visible');
-          });
-        });
-      }
-
-      // Accordion click handling
-      projectRows.forEach(row => {
-        row.addEventListener('click', function () {
-          const projectId = this.getAttribute('data-project-id');
-          const detailsRow = document.getElementById(projectId + '-details');
-          if (!detailsRow) return;
-
-          const isActive = this.classList.contains('active-row');
-
-          // Close all open details first
-          document.querySelectorAll('.project-details').forEach(d => {
-            d.style.display = 'none';
-          });
-          document.querySelectorAll('.project-row').forEach(r => {
-            r.classList.remove('active-row');
-          });
-
-          // If row wasn't active, open it
-          if (!isActive) {
-            detailsRow.style.display = 'table-row';
-            this.classList.add('active-row');
-            isAnyProjectExpanded = true;
-
-            if (imageStage) {
-              const previewImg = imageStage.querySelector('img');
-              if (previewImg) previewImg.classList.remove('visible');
-            }
-
-            setTimeout(() => {
-              detailsRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 50);
-          } else {
-            isAnyProjectExpanded = false;
-          }
-        });
-      });
-
-      // Auto-expand starred projects on mobile
-      if (isMobile) {
-        let firstStarred = null;
-        projectRows.forEach(row => {
-          const title = row.querySelector('.col-project')?.textContent || '';
-          if (title.includes('☆')) {
-            const projectId = row.getAttribute('data-project-id');
-            const detailsRow = document.getElementById(projectId + '-details');
-            if (detailsRow) {
-              detailsRow.style.display = 'table-row';
-              row.classList.add('active-row');
-              isAnyProjectExpanded = true;
-              if (!firstStarred) firstStarred = detailsRow;
-            }
-          }
-        });
-      }
-    }
-
-    function renderArtProjects(projects) {
-      if (!projects || projects.length === 0) return;
-
-      const tbody = document.querySelector('.projects-table tbody');
-      if (!tbody) return;
-
-      let html = '';
-      projects.forEach((proj, idx) => {
-        const id = proj.id || slugify(proj.title || `project-${idx + 1}`);
-        const previewImg = proj.images && proj.images.length > 0 ? proj.images[0] : '';
-
-        // Handle description paragraphs
-        const rawParas = (proj.description || '').split(/\n\s*\n/).filter(p => p.trim());
-        const firstPara = rawParas.length > 0 ? formatMarkdown(rawParas[0]) : '';
-        const remainingParas = rawParas.slice(1).map(p => `<p>${formatMarkdown(p)}</p>`).join('');
-
-        // Links
-        let linksHtml = '';
-        if (proj.links && proj.links.length > 0) {
-          linksHtml = proj.links.map(l => `<a href="${l.url}" class="details-link" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('');
-        }
-
-        // Images
-        let imagesHtml = '';
-        if (proj.images && proj.images.length > 0) {
-          imagesHtml = proj.images.map(img => `<img src="${img}" alt="${proj.title}" />`).join('');
-        }
-
-        html += `
-          <tr class="project-row" data-project-id="${id}" data-preview-image="${previewImg}">
-            <td class="col-project">${proj.title}</td>
-            <td class="col-category">${proj.category || ''}</td>
-            <td class="col-year">${proj.year || ''}</td>
-          </tr>
-          <tr class="project-details" id="${id}-details">
-            <td colspan="3">
-              <div class="details-container">
-                <div class="details-grid">
-                  <div class="details-info">
-                    ${firstPara ? `<div class="details-description">${firstPara}</div>` : ''}
-                    ${remainingParas ? `<div class="details-body">${remainingParas}</div>` : ''}
-                    ${linksHtml}
-                  </div>
-                  ${imagesHtml ? `<div class="details-images">${imagesHtml}</div>` : ''}
-                </div>
-              </div>
-            </td>
-          </tr>
-        `;
-      });
-
-      // Append den footer row
-      html += `
-        <tr class="lab-link-row" onclick="window.location.href='den.html'">
-          <td class="col-project" colspan="3">hoarder den of crap from before all this</td>
-        </tr>
-      `;
-
-      tbody.innerHTML = html;
-
-      // Rebind table events
-      bindArtTableEvents();
-      window.dispatchEvent(new Event('resize'));
-    }
-
-    function parseCSV(text) {
-      const p = [];
-      let row = [''];
-      let inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        const next = text[i + 1];
-        if (c === '"') {
-          if (inQuotes && next === '"') {
-            row[row.length - 1] += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (c === ',' && !inQuotes) {
-          row.push('');
-        } else if ((c === '\r' || c === '\n') && !inQuotes) {
-          if (c === '\r' && next === '\n') i++;
-          p.push(row);
-          row = [''];
-        } else {
-          row[row.length - 1] += c;
-        }
-      }
-      if (row.length > 1 || row[0] !== '') {
-        p.push(row);
-      }
-      return p;
-    }
-
-    function parseCsvProjects(csvText) {
-      const rows = parseCSV(csvText);
-      if (!rows || rows.length < 2) return [];
-
-      let headers = rows[0].map(h => h.toLowerCase().trim());
-      let titleIdx = headers.findIndex(h => h.includes('title') || h.includes('name') || h.includes('project'));
-      let catIdx = headers.findIndex(h => h.includes('category') || h.includes('type') || h.includes('tag'));
-      let yearIdx = headers.findIndex(h => h.includes('year') || h.includes('date'));
-      let descIdx = headers.findIndex(h => h.includes('desc') || h.includes('detail') || h.includes('text') || h.includes('body') || h.includes('info'));
-      let imgIdx = headers.findIndex(h => (h.includes('image') || h.includes('img') || h.includes('pic') || h.includes('gif') || h === 'media') && !h.includes('layout'));
-      let linkIdx = headers.findIndex(h => h.includes('link') || h.includes('url') || h.includes('href') || h.includes('action'));
-
-      if (titleIdx === -1) titleIdx = 0;
-      if (catIdx === -1) catIdx = 1;
-      if (yearIdx === -1) yearIdx = 2;
-      if (descIdx === -1) descIdx = 3;
-      if (imgIdx === -1) imgIdx = 4;
-      if (linkIdx === -1) linkIdx = 5;
-
-      const projects = [];
-      rows.slice(1).forEach(r => {
-        const title = (r[titleIdx] || '').trim();
-        if (!title) return;
-        const category = (r[catIdx] || '').trim();
-        const year = (r[yearIdx] || '').trim();
-        const description = (r[descIdx] || '').trim();
-        const imagesRaw = (r[imgIdx] || '').trim();
-        const linksRaw = (r[linkIdx] || '').trim();
-
-        projects.push({
-          id: slugify(title),
-          title,
-          category,
-          year,
-          description,
-          images: parseImages(imagesRaw),
-          links: parseLinks(linksRaw)
-        });
-      });
-      return projects;
-    }
-
-    function loadGoogleSheetArtProjects() {
-      if (!GOOGLE_SHEET_ID_OR_URL) return;
-
-      let sheetId = GOOGLE_SHEET_ID_OR_URL.trim();
-      const match = sheetId.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (match && match[1]) {
-        sheetId = match[1];
-      }
-
-      let gid = '960020960';
-      const gidMatch = GOOGLE_SHEET_ID_OR_URL.match(/[#&]gid=([0-9]+)/);
-      if (gidMatch && gidMatch[1]) {
-        gid = gidMatch[1];
-      }
-
-      let tabName = GOOGLE_SHEET_TAB_NAME || 'art';
-      let exportUrl = gid
-        ? `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}&t=${Date.now()}`
-        : `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&t=${Date.now()}`;
-
-      fetch(exportUrl)
-        .then(response => {
-          if (!response.ok) throw new Error('Primary export response not ok');
-          return response.text();
-        })
-        .then(text => {
-          const projects = parseCsvProjects(text);
-          if (projects && projects.length > 0) {
-            renderArtProjects(projects);
-          }
-        })
-        .catch(() => {
-          // Fallback to gviz CSV if export endpoint encounters issues
-          let gvizUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&t=${Date.now()}`;
-          fetch(gvizUrl)
-            .then(res => res.text())
-            .then(text => {
-              const projects = parseCsvProjects(text);
-              if (projects && projects.length > 0) {
-                renderArtProjects(projects);
-              }
-            })
-            .catch(err => {
-              console.log('Using default static art markup:', err);
-            });
-        });
-    }
-
-    // Initialize Art Table
-    document.addEventListener('DOMContentLoaded', () => {
-      bindArtTableEvents();
-      // loadGoogleSheetArtProjects(); // Content pre-rendered statically
-    });
-
-    // =========================================================================
-    // SCROLL-DRIVEN RANDOM LETTER MORPH ENGINE
-    // =========================================================================
-    (function initLetterMorph() {
-      const PHRASE = "Tina Tarighian is an artist using technology";
-      const HERO_LINES = [
-        "Tina Tarighian",
-        "is an artist",
-        "using technology"
-      ];
-
-      const heroSplash = document.getElementById('artHeroSplash');
-      const heroTitle = document.getElementById('artHeroTitle');
-      const letterStage = document.getElementById('artLetterStage');
-      const blurbCard = document.getElementById('artBlobCard');
-      const blurbLead = document.getElementById('blurbTargetLead');
-      const blurbRemaining = document.getElementById('blurbRemainingText');
-
-      if (!heroSplash || !heroTitle || !letterStage || !blurbCard || !blurbLead) return;
-
-      // Seeded deterministic random shuffle so letters fill in randomly
-      function generateRandomRanks(n) {
-        const arr = Array.from({ length: n }, (_, i) => i);
-        let seed = 42;
-        function random() {
-          seed = (seed * 9301 + 49297) % 233280;
-          return seed / 233280;
-        }
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        const ranks = [];
-        arr.forEach((idx, r) => { ranks[idx] = r; });
-        return ranks;
-      }
-
-      const ranks = generateRandomRanks(PHRASE.length);
-      let chars = [];
-      let letterElements = [];
-      let heroCharSpans = [];
-      let blurbCharSpans = [];
-
-      function buildDOM() {
-        // 1. Build Hero Title layout
-        heroTitle.innerHTML = '';
-        heroCharSpans = [];
-        HERO_LINES.forEach((line, lineIdx) => {
-          const lineDiv = document.createElement('div');
-          lineDiv.className = 'hero-title-line';
-          for (let i = 0; i < line.length; i++) {
-            const span = document.createElement('span');
-            span.textContent = line[i];
-            if (line[i] === ' ') span.innerHTML = '&nbsp;';
-
-            // Additional breathing room between 'r' and 't' in "artist"
-            if (line === "is an artist" && line[i] === 'r' && line[i + 1] === 't') {
-              span.style.marginRight = '0.06em';
-            }
-
-            lineDiv.appendChild(span);
-            heroCharSpans.push(span);
-          }
-
-          // Place the arrow inline right next to technology on the last line
-          if (lineIdx === HERO_LINES.length - 1) {
-            const arrow = document.createElement('a');
-            arrow.href = '#artProjects';
-            arrow.className = 'art-hero-arrow';
-            arrow.id = 'heroArrow';
-            arrow.setAttribute('aria-label', 'Scroll to art projects');
-            arrow.textContent = ' ⤵';
-            lineDiv.appendChild(arrow);
-          }
-
-          heroTitle.appendChild(lineDiv);
-
-          // Virtual line-break space span for 1:1 mapping
-          if (lineIdx < HERO_LINES.length - 1) {
-            const brSpan = document.createElement('span');
-            brSpan.innerHTML = '&nbsp;';
-            brSpan.style.display = 'inline-block';
-            brSpan.style.width = '0px';
-            lineDiv.appendChild(brSpan);
-            heroCharSpans.push(brSpan);
-          }
-        });
-
-        // 2. Build Blurb Lead Target layout
-        blurbLead.innerHTML = '';
-        blurbCharSpans = [];
-        for (let i = 0; i < PHRASE.length; i++) {
-          const span = document.createElement('span');
-          span.textContent = PHRASE[i];
-          if (PHRASE[i] === ' ') span.innerHTML = '&nbsp;';
-
-          // Additional breathing room between 'r' and 't' in "artist"
-          if (PHRASE.slice(i).startsWith('rtist') && PHRASE[i] === 'r') {
-            span.style.marginRight = '0.06em';
-          }
-
-          blurbLead.appendChild(span);
-          blurbCharSpans.push(span);
-        }
-
-        // 3. Build Floating Letters Layer
-        letterStage.innerHTML = '';
-        letterElements = [];
-        for (let i = 0; i < PHRASE.length; i++) {
-          const el = document.createElement('span');
-          el.className = 'art-morph-char';
-          el.textContent = PHRASE[i];
-          if (PHRASE[i] === ' ') el.innerHTML = '&nbsp;';
-          letterStage.appendChild(el);
-          letterElements.push(el);
-        }
-
-        // 4. Map Character Metadata
-        chars = [];
-        for (let i = 0; i < PHRASE.length; i++) {
-          chars.push({
-            char: PHRASE[i],
-            rank: ranks[i],
-            heroSpan: heroCharSpans[i] || heroCharSpans[heroCharSpans.length - 1],
-            blurbSpan: blurbCharSpans[i],
-            heroX0: 0,
-            heroY0: 0,
-            fontSize0: 72,
-            blurbX1: 0,
-            blurbY1: 0,
-            fontSize1: 22,
-            scaleRatio: 0.3
-          });
-        }
-      }
-
-      buildDOM();
-
-      function measurePositions() {
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-
-        chars.forEach((item, idx) => {
-          if (item.heroSpan) {
-            const hRect = item.heroSpan.getBoundingClientRect();
-            item.heroX0 = hRect.left + scrollX;
-            item.heroY0 = hRect.top + scrollY;
-            item.fontSize0 = parseFloat(window.getComputedStyle(item.heroSpan).fontSize) || 72;
-          }
-          if (item.blurbSpan) {
-            const bRect = item.blurbSpan.getBoundingClientRect();
-            item.blurbX1 = bRect.left + scrollX;
-            item.blurbY1 = bRect.top + scrollY;
-            item.fontSize1 = parseFloat(window.getComputedStyle(item.blurbSpan).fontSize) || 22;
-            item.scaleRatio = item.fontSize0 > 0 ? (item.fontSize1 / item.fontSize0) : 0.3;
-          }
-
-          const el = letterElements[idx];
-          if (el) {
-            el.style.fontSize = item.fontSize0 + 'px';
-          }
-        });
-      }
-
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      const N = chars.length;
-      const START_OFFSET = 0.05;
-      const STAGGER_SPREAD = 0.58;
-      const CHAR_DURATION = 0.32;
-
-      function renderMorph() {
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-
-        const blurbRect = blurbCard.getBoundingClientRect();
-        const blurbAbsTop = blurbRect.top + scrollY;
-        // Total scroll range from top until blurb reaches comfortable reading height
-        const targetScroll = Math.max(180, blurbAbsTop - window.innerHeight * 0.40);
-        const progress = Math.max(0, Math.min(1, scrollY / targetScroll));
-
-        // Fade out hero arrow smoothly as user scrolls down
-        const heroArrow = document.getElementById('heroArrow');
-        if (heroArrow) {
-          const arrowOpacity = Math.max(0, 1 - progress * 3.5);
-          heroArrow.style.opacity = arrowOpacity;
-          heroArrow.style.pointerEvents = arrowOpacity > 0.05 ? 'auto' : 'none';
-        }
-
-        // When fully landed down in the project list, show static text
-        const isFullyLanded = progress >= 0.99;
-
-        // Render each floating letter moving downwards into the blurb in random order
-        chars.forEach((item, i) => {
-          const el = letterElements[i];
-          if (!el) return;
-
-          if (isFullyLanded) {
-            el.style.display = 'none';
-            return;
-          } else {
-            el.style.display = 'inline-block';
-          }
-
-          // Random staggering based on rank
-          const charStart = START_OFFSET + (item.rank / Math.max(1, N - 1)) * STAGGER_SPREAD;
-          const rawP = (progress - charStart) / CHAR_DURATION;
-          const charP = Math.max(0, Math.min(1, rawP));
-          const eased = easeInOutCubic(charP);
-
-          // Absolute document position (moves downwards from hero to blurb)
-          const curAbsX = item.heroX0 + (item.blurbX1 - item.heroX0) * eased;
-          const curAbsY = item.heroY0 + (item.blurbY1 - item.heroY0) * eased;
-          const curScale = 1 + (item.scaleRatio - 1) * eased;
-
-          // Viewport coordinates for fixed element
-          const viewX = curAbsX - scrollX;
-          const viewY = curAbsY - scrollY;
-
-          el.style.color = '#ffffff';
-          el.style.fontWeight = '400';
-          el.style.textShadow = charP < 0.15 ? '0 2px 30px rgba(0,0,0,0.7)' : 'none';
-
-          el.style.transform = `translate3d(${viewX}px, ${viewY}px, 0) scale(${curScale})`;
-        });
-
-        // Blurb placeholder spans visibility when landed
-        blurbCharSpans.forEach(span => {
-          span.style.visibility = isFullyLanded ? 'visible' : 'hidden';
-        });
-
-        // Remaining blurb text reveal
-        const restProg = Math.max(0, Math.min(1, (progress - 0.65) / 0.30));
-        blurbRemaining.style.opacity = restProg;
-        blurbRemaining.style.transform = `translateY(${(1 - restProg) * 6}px)`;
-        if (restProg > 0.05) {
-          blurbRemaining.classList.add('is-visible');
-        } else {
-          blurbRemaining.classList.remove('is-visible');
-        }
-      }
-
-      let ticking = false;
-      function onScroll() {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            renderMorph();
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', () => {
-        measurePositions();
-        renderMorph();
-      });
-
-      measurePositions();
-      renderMorph();
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          measurePositions();
-          renderMorph();
-        });
-      }
-
-      window.addEventListener('load', () => {
-        measurePositions();
-        renderMorph();
-      });
-    })();
-  </script>
+  <script type="module" src="/src/scripts/art.js"></script>
 </body>
 
 </html>

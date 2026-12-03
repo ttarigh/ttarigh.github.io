@@ -1,10 +1,16 @@
 {
   "name": "tina-tarighian-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Tina Tarighian's portfolio",
+  "type": "module",
+  "description": "Tina Tarighian's portfolio (tina.zone)",
   "scripts": {
-    "dev": "python3 -m http.server 8000",
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
     "sync": "python3 scripts/sync_sheets.py"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
   }
 }

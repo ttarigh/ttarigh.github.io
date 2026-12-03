@@ -1,0 +1,133 @@
+/* Shared Navigation Header & Dropdown */
+.site-header {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.nav-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-brand-box {
+  background-color: #ffff00;
+  border: 3px dashed #000000;
+  padding: 6px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.nav-brand-box:hover {
+  background-color: #ff5757;
+  color: #000000;
+}
+
+.nav-dropdown-trigger {
+  background-color: #ffffff;
+  border: 3px dashed #000000;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.is-active {
+  background-color: #000000;
+  color: #ffff00;
+}
+
+.trigger-arrow {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.nav-dropdown-trigger.is-active .trigger-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 3px dashed #000000;
+  box-shadow: none;
+  padding: 4px;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1001;
+  animation: popInNav 0.15s ease-out;
+}
+
+.nav-dropdown-menu.is-open {
+  display: flex;
+}
+
+@keyframes popInNav {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-menu-item {
+  display: block;
+  padding: 6px 12px;
+  border: 2px dashed transparent;
+  font-size: 15px;
+  font-weight: 400;
+  color: #000000;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nav-menu-item:hover {
+  border-color: #000000;
+}
+
+.nav-menu-item.item-art:hover {
+  background-color: #ff5757;
+  color: #000000;
+}
+
+.nav-menu-item.item-work:hover {
+  background-color: #0055ff;
+  color: #ffffff;
+}
+
+.nav-menu-item.item-abt:hover {
+  background-color: #00ff66;
+  color: #000000;
+}
+
+.nav-menu-item.item-den:hover {
+  background-color: #ffff00;
+  color: #000000;
+}
