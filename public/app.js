@@ -1319,6 +1319,9 @@ function renderExtTileMedia(p, item) {
   return `<img src="${single}" alt="${p.title}" loading="lazy" decoding="async" />`;
 }
 
+const desktopAbout = document.getElementById('desktopAbout');
+const aboutBtn = document.getElementById('aboutBtn');
+
 function renderMosaic() {
   const mosaicItems = PROJECTS.filter((p) => typeof p.mosaicOrder === 'number').sort(
     (a, b) => a.mosaicOrder - b.mosaicOrder
@@ -1335,6 +1338,8 @@ function renderMosaic() {
     tile.className = `tile ${p.tileClass}`;
     tile.dataset.side = p.side;
     tile.dataset.id = p.id;
+    tile.dataset.title = p.title;
+    tile.dataset.year = p.year;
     tile.tabIndex = 0;
     tile.setAttribute('role', 'button');
     tile.setAttribute('aria-label', `View ${p.title} (${p.year}) in ${p.side}`);
@@ -1366,6 +1371,8 @@ function renderMosaic() {
       tile.className = `tile tile-ext${isCutout ? ' tile-cutout' : ''}${isMulti ? ' tile-ext-multi' : ''}`;
       tile.dataset.side = p.side;
       tile.dataset.id = p.id;
+      tile.dataset.title = p.title;
+      tile.dataset.year = p.year;
       tile.tabIndex = 0;
       tile.setAttribute('role', 'button');
       tile.setAttribute('aria-label', `View ${p.title} (${p.year}) in ${p.side}`);
@@ -1380,6 +1387,85 @@ function renderMosaic() {
 
     mosaicView.appendChild(rowEl);
   });
+}
+
+const CV_URL =
+  'https://docs.google.com/document/d/e/2PACX-1vTROXtut07j8Su4ytr73K4_LrTfEW3gzSferyMS-4k90jvvusLA8QvTc614J2FW_N-SH2M9HgH_C63k/pub';
+const IG_URL = 'https://www.instagram.com/wwwtinazone/';
+const X_URL = 'https://x.com/wwwtinazone';
+const ARENA_URL = 'https://www.are.na/tina-tarighian/daily-read-b5xa7nbkgyg';
+
+const ABOUT_LIVE_URLS = [
+  ['aipuritytest.org', 'https://aipuritytest.org'],
+  ['webzempic.com', 'https://webzempic.com'],
+  ['everyday.tina.zone', 'https://everyday.tina.zone/'],
+  ['rithm.love', 'https://www.rithm.love/'],
+  ['say-one-more-thing.com', 'https://www.say-one-more-thing.com/'],
+  ['worshipme.tina.zone', 'https://worshipme.tina.zone'],
+  ['tina.zone/happytest', 'https://tina.zone/happytest'],
+  ['tina.zone/distancefromsource', 'https://tina.zone/distancefromsource/'],
+  ['tina.zone/asheandru', 'https://tina.zone/asheandru'],
+];
+
+function renderDesktopAbout() {
+  if (!desktopAbout) return;
+  const linksHtml = `
+    <a href="${CV_URL}" target="_blank" rel="noopener noreferrer">full cv ↗</a>
+    <a href="${IG_URL}" target="_blank" rel="noopener noreferrer">instagram (@wwwtinazone) ↗</a>
+    <a href="${X_URL}" target="_blank" rel="noopener noreferrer">twitter / x ↗</a>
+    <a href="${ARENA_URL}" target="_blank" rel="noopener noreferrer">are.na daily readings ↗</a>
+    <button type="button" class="about-copy-email">copy email (tinatarighianwork@gmail.com)</button>
+  `;
+
+  desktopAbout.innerHTML = `
+    <div class="about-spec-wrap">
+      <div class="about-spec-table">
+        <div class="about-spec-row">
+          <div class="about-spec-key">CURRENT_ROLE</div>
+          <div class="about-spec-val">
+            <strong>Senior Creative Technologist, Google Creative Lab (NYC)</strong>
+            <span>Building experiments at the intersection of emerging technology and culture.</span>
+          </div>
+        </div>
+        <div class="about-spec-row" data-spec="bio">
+          <div class="about-spec-key">ARTIST_BIO</div>
+          <div class="about-spec-val">
+            <span>Tina Tarighian is an artist whose practice moves between demo and spectacle, repurposing the formats of contemporary technology to examine what they do and what they reveal. Working in software, installation, and internet infrastructure, she builds inside the systems she examines, producing work that functions at scale and has reached millions.</span>
+            <button type="button" class="about-bio-more-btn" id="bioLongerBtn">longer?</button>
+            <span class="about-bio-more" id="bioExtendedText" hidden>Her work has been exhibited at TIAT Place, San Francisco; Grace Exhibition Space, New York; Onassis ONX, New York; Peckham Digital, London; and in <em>Scan Artist</em> (2024), a solo performance in New York. She developed custom video collage software that debuted at Coachella, Governors Ball, Portola Festival, and SXSW, held a performance residency at Pianos NY, and has spoken at the New Museum’s DEMO, The Do Lectures Wales, and ARTECHOUSE.</span>
+          </div>
+        </div>
+        <div class="about-spec-row" data-spec="statement">
+          <div class="about-spec-key"><span class="statement-mark">ARTIST_STATEMENT</span></div>
+          <div class="about-spec-val">
+            <p><span class="statement-mark">My day job is making <em>demos</em>: what can this technology do? My art practice is making <em>spectacles</em>: what can this technology say? Like a hand and a shadow puppet, they inform and motivate each other.</span></p>
+            <p><span class="statement-mark">My medium for critique is system mimicry: a purity test that measures AI-promiscuity, an email to your ex with a 0.0001% chance of sending, a dating app that only lets you match via Instagram algorithms. With each work inheriting the trust of a well-acquainted format, I onboard an unsuspicious audience to my position—offering critique not at a distance, but through participation.</span></p>
+          </div>
+        </div>
+      </div>
+      <aside class="about-spec-side">
+        <div class="about-contact-box">
+          <div class="about-contact-head">CONTACT_LINKS</div>
+          <div class="about-contact-links">${linksHtml}</div>
+        </div>
+        <div class="about-url-index">
+          <strong>// live_urls.txt (selected net works)</strong>
+          ${ABOUT_LIVE_URLS.map(([lbl, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a>`).join('')}
+        </div>
+      </aside>
+    </div>
+  `;
+
+  const bioLongerBtn = document.getElementById('bioLongerBtn');
+  const bioExtendedText = document.getElementById('bioExtendedText');
+  if (bioLongerBtn && bioExtendedText) {
+    bioLongerBtn.addEventListener('click', () => {
+      bioExtendedText.hidden = false;
+      bioLongerBtn.remove();
+    });
+  }
+
+  desktopAbout.querySelectorAll('.about-copy-email').forEach((b) => bindEmailCopy(b, 'copy email (tinatarighianwork@gmail.com)'));
 }
 
 function renderList(side) {
@@ -1413,13 +1499,13 @@ function renderList(side) {
       ? `<div class="list-links">${linkItems
           .map(
             (l) =>
-              `<a class="list-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+              `<a class="list-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><span class="snap-mark">${l.label} ↗</span></a>`
           )
           .join('')}</div>`
       : '';
 
     const exhibitHtml = p.exhibition
-      ? `<div class="exhibition-note"><span class="red-dot" aria-hidden="true"></span><span>${p.exhibition}</span></div>`
+      ? `<div class="exhibition-note"><span class="red-dot" aria-hidden="true"></span><span class="snap-mark">${p.exhibition}</span></div>`
       : '';
 
     row.innerHTML = `
@@ -1428,8 +1514,8 @@ function renderList(side) {
       </div>
       <div class="list-info">
         <div>
-          <h2 class="list-title">${p.title}, ${p.year}</h2>
-          <p class="list-desc">${p.description}</p>
+          <h2 class="list-title"><span class="snap-mark">${p.title}, ${p.year}</span></h2>
+          <p class="list-desc"><span class="snap-mark">${p.description}</span></p>
         </div>
         <div class="list-bottom">
           ${linkHtml}
@@ -1496,23 +1582,31 @@ function syncMobileState(nextMode) {
   return false;
 }
 
+let statementHighlightTimer = null;
+let snapHighlightTimer = null;
+
 function setMode(nextMode, options = {}) {
-  const { anchorTile = null, updateHistory = true } = options;
+  const { anchorTile = null, updateHistory = true, highlightStatement = false } = options;
   if (nextMode === 'abt') nextMode = 'about';
   const mobile = isMobileViewport();
-  const effectiveDesktopMode = !mobile && nextMode === 'about' ? 'main' : nextMode;
+
+  clearTimeout(statementHighlightTimer);
+  statementHighlightTimer = null;
+  clearTimeout(snapHighlightTimer);
+  snapHighlightTimer = null;
 
   const anchorRect = anchorTile ? anchorTile.getBoundingClientRect() : null;
   const anchorId = anchorTile ? anchorTile.dataset.id : null;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   currentMode = nextMode;
-  document.body.dataset.mode = effectiveDesktopMode;
+  document.body.dataset.mode = nextMode;
   document.body.dataset.hover = '';
 
-  workBtn.setAttribute('aria-pressed', String(effectiveDesktopMode === 'work'));
-  artBtn.setAttribute('aria-pressed', String(effectiveDesktopMode === 'art'));
-  if (denBtn) denBtn.setAttribute('aria-pressed', String(effectiveDesktopMode === 'den'));
+  workBtn.setAttribute('aria-pressed', String(nextMode === 'work'));
+  artBtn.setAttribute('aria-pressed', String(nextMode === 'art'));
+  if (aboutBtn) aboutBtn.setAttribute('aria-pressed', String(nextMode === 'about'));
+  if (denBtn) denBtn.setAttribute('aria-pressed', String(nextMode === 'den'));
 
   if (updateHistory) {
     const nextUrl = nextMode === 'main' ? window.location.pathname + window.location.search : `#${nextMode}`;
@@ -1524,18 +1618,41 @@ function setMode(nextMode, options = {}) {
   listView.classList.remove('is-snap-enter');
 
   if (syncMobileState(nextMode)) {
+    if (desktopAbout) desktopAbout.hidden = true;
     window.scrollTo(0, 0);
     return;
   }
 
-  if (effectiveDesktopMode === 'main') {
+  if (nextMode === 'about') {
+    renderDesktopAbout();
+    if (desktopAbout) desktopAbout.hidden = false;
+    mosaicView.hidden = true;
+    listView.hidden = true;
+    if (denBanner) denBanner.hidden = true;
+    window.scrollTo(0, 0);
+    if (highlightStatement && desktopAbout) {
+      const stmtRow = desktopAbout.querySelector('.about-spec-row[data-spec="statement"]');
+      if (stmtRow) {
+        stmtRow.classList.add('is-statement-highlighted');
+        stmtRow.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        statementHighlightTimer = setTimeout(() => {
+          stmtRow.classList.remove('is-statement-highlighted');
+          statementHighlightTimer = null;
+        }, 1500);
+      }
+    }
+    return;
+  }
+
+  if (desktopAbout) desktopAbout.hidden = true;
+
+  if (nextMode === 'main') {
     mosaicView.hidden = false;
     listView.hidden = true;
     if (denBanner) denBanner.hidden = true;
     return;
   }
 
-  nextMode = effectiveDesktopMode;
   {
     renderList(nextMode);
     mosaicView.hidden = true;
@@ -1546,6 +1663,11 @@ function setMode(nextMode, options = {}) {
       const targetRow = document.getElementById(`row-${anchorId}`);
       if (targetRow) {
         targetRow.classList.add('is-anchor-row');
+        targetRow.classList.add('is-snap-highlighted');
+        snapHighlightTimer = setTimeout(() => {
+          targetRow.classList.remove('is-snap-highlighted');
+          snapHighlightTimer = null;
+        }, 1500);
         const anchorCenterY = anchorRect.top + anchorRect.height / 2;
         const pinToAnchor = () => {
           if (currentMode !== nextMode) return;
@@ -1630,17 +1752,24 @@ mosaicView.addEventListener('keydown', (e) => {
   setMode(side, { anchorTile: tile });
 });
 
+mosaicView.addEventListener('mouseover', (e) => {
+  if (isMobileViewport() || currentMode !== 'main') return;
+  document.body.dataset.hover = '';
+  const tile = e.target.closest('.tile[data-id]');
+  if (!tile) return;
+  mosaicView.querySelectorAll('.tile.is-hovered').forEach((el) => {
+    if (el !== tile) el.classList.remove('is-hovered');
+  });
+  tile.classList.add('is-hovered');
+});
+
+mosaicView.addEventListener('mouseleave', () => {
+  mosaicView.querySelectorAll('.tile.is-hovered').forEach((el) => el.classList.remove('is-hovered'));
+});
+
 function setHover(side) {
   if (currentMode !== 'main') return;
   document.body.dataset.hover = side || '';
-}
-
-function openStatementModal() {
-  statementModal.hidden = false;
-}
-
-function closeStatementModal() {
-  statementModal.hidden = true;
 }
 
 // Headshot Hover Huge Rotating Face Emoji
@@ -1711,12 +1840,20 @@ document.querySelectorAll('[data-switch-mode]').forEach((btn) => {
 if (openStatementBtn) {
   openStatementBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    openStatementModal();
+    setMode('about', { highlightStatement: true });
   });
 }
 
-function bindEmailCopy(btn) {
-  if (!btn) return;
+if (aboutBtn) {
+  aboutBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMode(currentMode === 'about' ? 'main' : 'about');
+  });
+}
+
+function bindEmailCopy(btn, defaultLabel = 'email') {
+  if (!btn || btn.dataset.emailBound) return;
+  btn.dataset.emailBound = '1';
   btn.addEventListener('click', () => {
     const addr = 'tinatarighianwork@gmail.com';
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1725,7 +1862,7 @@ function bindEmailCopy(btn) {
         .then(() => {
           btn.textContent = 'copied!';
           setTimeout(() => {
-            btn.textContent = 'email';
+            btn.textContent = defaultLabel;
           }, 1800);
         })
         .catch(() => {
@@ -1803,16 +1940,6 @@ window.addEventListener('hashchange', () => {
   }
 });
 
-document.querySelectorAll('[data-close-statement]').forEach((el) => {
-  el.addEventListener('click', closeStatementModal);
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeStatementModal();
-  }
-});
-
 renderMosaic();
 
 const initParams = new URLSearchParams(window.location.search);
@@ -1833,12 +1960,3 @@ setMode(initialMode, { updateHistory: false });
 if (initParams.get('hover') === 'work' || initParams.get('hover') === 'art') {
   setHover(initParams.get('hover'));
 }
-
-window.addEventListener('hashchange', () => {
-  const h = window.location.hash.replace('#', '');
-  if (h === 'work' || h === 'art' || h === 'den') {
-    setMode(h);
-  } else if (!h) {
-    setMode('main');
-  }
-});

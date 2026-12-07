@@ -99,7 +99,9 @@
     </button>
 
     <!-- Shared tagline: 'artist using technology' stays locked in place; 'is an ' reveals in Art mode -->
-    <p class="hero-tagline"><span class="tagline-prefix" aria-hidden="true">is an&nbsp;</span>artist using technology</p>
+    <p class="hero-tagline">
+      <span class="tagline-prefix" aria-hidden="true">is an&nbsp;</span>artist using technology
+    </p>
 
     <!-- Work mode copy -->
     <div class="hero-copy hero-copy-work" aria-hidden="true">
@@ -152,6 +154,7 @@
         <span class="headshot-emoji" id="headshotEmoji" aria-hidden="true">😂</span>
       </div>
       <nav class="corner-links" aria-label="Links">
+        <button type="button" class="about-corner-btn" id="aboutBtn" aria-pressed="false">about</button>
         <a
           href="https://docs.google.com/document/d/e/2PACX-1vTROXtut07j8Su4ytr73K4_LrTfEW3gzSferyMS-4k90jvvusLA8QvTc614J2FW_N-SH2M9HgH_C63k/pub"
           target="_blank"
@@ -169,7 +172,7 @@
 
   <!-- PROJECTS SECTION -->
   <main id="projectsContainer">
-    <!-- Mosaic Grid (Main / Hover View) -->
+    <!-- Mosaic Grid -->
     <section class="mosaic-view" id="mosaicView" aria-label="Selected work and art mosaic">
       <div class="mosaic-row mosaic-row-1" id="mosaicRow1"></div>
       <div class="mosaic-row mosaic-row-2" id="mosaicRow2"></div>
@@ -180,6 +183,9 @@
       welcome to my hoarder den of old <em>*kinda crappy*</em> experiments and projects
     </div>
     <section class="list-view" id="listView" hidden aria-label="Filtered projects list"></section>
+
+    <!-- DESKTOP ABOUT VIEW (4 net-artist-inspired layouts switchable in local lab) -->
+    <section class="desktop-about" id="desktopAbout" hidden aria-label="About Tina Tarighian"></section>
 
     <!-- MOBILE ABT VIEW -->
     <section class="mobile-abt" id="mobileAbt" hidden aria-label="About Tina Tarighian">
@@ -207,23 +213,6 @@
   </main>
 
   <button type="button" class="den-chest-btn" id="denBtn" aria-pressed="false" aria-label="Open hoarder's den" title="hoarder's den">🧰</button>
-
-  <!-- Artist Statement Overlay (when clicking 'here' in Art mode) -->
-  <div class="overlay" id="statementModal" hidden role="dialog" aria-modal="true" aria-labelledby="statementTitle">
-    <div class="overlay-backdrop" data-close-statement></div>
-    <div class="overlay-card overlay-card-text">
-      <button type="button" class="overlay-close" data-close-statement aria-label="Close">×</button>
-      <div class="overlay-body">
-        <h2 class="overlay-title" id="statementTitle">artist statement</h2>
-        <div class="statement-copy">
-          <p>My day job is making demos: <em>what can this technology do?</em> My art practice is making spectacles: <em>what can this technology say?</em></p>
-          <p>Like a hand and a shadow puppet, they inform and motivate each other.</p>
-          <p>I work across custom software, video, garments, and installation to examine how automated systems reorganize everyday behavior and labor. My core method is system mimicry: borrowing everyday networked formats people already recognize and trust—from purity tests and email forms to social feeds and corporate profile banks—and redirecting their momentum toward collective notice.</p>
-          <p>Across AI Purity Test (over two million completions), Email Lottery (over five million views), Reel Face, and TALENT POOL, audiences step inside familiar systems and confront their own habits through participation.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="/app.js"></script>
 </body>
