@@ -13,7 +13,7 @@ const PROJECTS = [
     artnewsHeader: true,
     image: '/assets/post-generation.webp',
     description:
-      'I rescued an inaccessible internal archive of unstable 2024 Google Veo 1 test clips rendered obsolete by newer updates, partnered with San Francisco nonprofit space tiat, and commissioned Hayley Mortin, Karyn Nakamura, and Zelia ZZ Tan to turn dead AI scraps into physical knitwear, kinetic sculpture, and live systems.',
+      "Post-Generations is one of my favorite projects ever. \n\nGenerative video models age out in a matter of months. When a model is replaced, its early test clips and weird experiments usually vanish with it.\n\nI rescued an inaccessible internal archive of unstable 2024 Google Veo 1 clips before they disappeared. Partnering with San Francisco nonprofit tiat, I commissioned artists Hayley Mortin, Karyn Nakamura, and Zelia ZZ Tan to make new physical work from the dead footage: knitwear, kinetic sculpture, and live systems.\n\nThe exhibition opened at tiat in Fall 2026 and was covered by Shanti Escalante-De Mattei in ARTnews.",
     links: [
       {
         label: '"In Search of the Future, Artists Give New Life to Dead AI Models" — ARTnews',
@@ -32,7 +32,7 @@ const PROJECTS = [
     tileClass: 'tile-viberary',
     image: '/assets/viberary.webp',
     description:
-      'Interactive vibe-coded app library and touchscreen installation built at Google Creative Lab for Cannes—turning a shelf of generative web experiments into a physical browsing kiosk you can tap off the rack like records.',
+      "A touchscreen app library and installation I built at Google Creative Lab for Cannes.\n\nInstead of burying generative web experiments inside a links list, we built a dedicated Electron and Node kiosk that lets visitors browse apps off a shelf like records. The collection includes vibe-coded Gemini experiments by Jos\u00e9 Guizar, Trudy Painter, Alex Chen, and my own webcam puppet piece, Handspew.\n\nI engineered the shared application shell, local proxy architecture, and multi-model fallback routing so the kiosk could run live in physical spaces without leaking keys or dropping out on bad venue Wi-Fi.",
     links: [],
     exhibition: null,
   },
@@ -46,7 +46,7 @@ const PROJECTS = [
     tileClass: 'tile-paris',
     image: '/assets/paris-vivid.webp?v=6',
     description:
-      'When Google invited Paris Hilton to HQ as Android’s first-ever "Icon-in-Residence," I worked alongside Paris as she vibe-coded on camera using Gemini Canvas on Android, building Iconic Ideas—a custom, gamified, ADHD-friendly task organizer in 7 minutes.',
+      "For Android's global \"Sliving with Android\" campaign with Paris Hilton, I wrote, pitched, and engineered Iconic Ideas, an ADHD-friendly, gamified task organizer built with Gemini Canvas.\n\nI worked directly with Paris's team across multiple rounds of product notes, building voice-to-task completion, archive workflows, subtags, and custom sparkle mechanics inside Canvas. Alongside leading the software build, I co-starred opposite Paris Hilton in the 7-minute launch film.\n\nThe campaign ran across android.com/paris, YouTube, and the Google Keyword blog, pulling over 5 million views in under 72 hours and 6 million+ in press reach.",
     links: [
       {
         label: 'iconic vibe coding',
@@ -67,7 +67,7 @@ const PROJECTS = [
     isNails: true,
     image: '/assets/nails-cutout.webp',
     description:
-      "A short-form social concept I wrote, directed, and prototyped for the official Gemini social channels. Reimagining intricate 3D nail art as visual inputs for Gemini's multimodal camera features, the video racked up over 30 million views.",
+      "A short-form social concept I wrote, directed, and prototyped for the official Gemini channels.\n\nThe piece grew out of NailTech, an AI nail-art try-on concept I co-pitched internally at Google. By treating 3D press-on nails as live visual prompts for Gemini's multimodal camera and Nano Banana image tools, we bridged beauty culture and consumer AI without making it feel like an ad.\n\nThe reel crossed well outside tech feeds and passed 30 million views, later sparking follow-up work with Google DeepMind on real-time live video try-on.",
     links: [
       {
         label: 'watch!',
@@ -91,7 +91,7 @@ const PROJECTS = [
       '/assets/work/handshader-demo.webp',
     ],
     description:
-      'Built with HandShader—my interactive music-to-code VJ performance instrument pairing real-time MediaPipe hand tracking with Gemini live GLSL shader generation—performed live with Code Kunst at Google Cloud AI Live + Labs Seoul.',
+      "I built HandShader, a live music-to-code VJ instrument that listens to stage audio, writes GLSL shaders on the fly with Gemini, and maps them to real-time hand gestures through MediaPipe.\n\nI engineered the full multi-display rig for live AV setups, splitting controller, raw shader output, skeleton tracking, and generated source code across separate stage screens. What started as a studio prototype went straight to arena production.\n\nI opened for 12,000 people at the Google Cloud Next preshow in Las Vegas. Later that year, I performed two live mainstage sets with Korean hip-hop producer Code Kunst at Google Cloud AI Live + Labs in Seoul.",
     links: [],
     exhibition: 'Performed live in Seoul & Google Cloud Next Las Vegas',
   },
@@ -107,7 +107,7 @@ const PROJECTS = [
       '/assets/work/cws-nanobanana.webp',
     ],
     description:
-      "A browser extension that lets people seamlessly insert their own likeness into whatever web page they're browsing. Built as an experiment in client-side personalization and Gemini image model pixel adherence, catching over 100k impressions.",
+      "A Chrome extension built as an experiment in client-side personalization and Gemini's image model pixel adherence.\n\nUpload a single reference photo of yourself and the extension lets you insert your own likeness directly into whatever webpage, article, or music site you happen to be browsing.\n\nI shipped it as a fast public web experiment and it quickly crossed 100,000 impressions online.",
     links: [
       {
         label: 'twitter',
@@ -132,7 +132,7 @@ const PROJECTS = [
       '/assets/work/starquest-cropped.webp',
     ],
     description:
-      "Specialized web-based shotlist and prompt management tool built for artist Maya Man during the creation of StarQuest, her generative performance-lecture on youth competitive dance culture—serving as the production backbone ahead of its premiere at Gibney with Triple Canopy and Feral File.",
+      "A custom web-based shotlist and prompt management tool I built for artist Maya Man during the production of StarQuest, her generative performance-lecture on youth competitive dance culture.\n\nAs the piece scaled across dozens of AI-generated characters and multi-scene narrative arcs, standard spreadsheets broke down. I built Maya a dedicated production backend to organize character prompts, review generated dancer clips, and track scene continuity.\n\nI also helped pitch the project internally ahead of its premiere at Gibney with Triple Canopy and Feral File.",
     links: [],
     exhibition: 'Premiered at Gibney with Triple Canopy & Feral File',
   },
@@ -144,7 +144,7 @@ const PROJECTS = [
     workOrder: 8,
     image: '/assets/work/veovj-anim.webp',
     description:
-      "Conceived and coded VeoVJ, a live audiovisual remixing tool for Veo, Google's generative video model. Setting the model's early 6-second outputs to live music, it opened major keynotes across 7 performances and 3 continents for 30,000+ live and 6M+ online viewers. Logo by Jocelyn Zhao, motion by Tiff Tedy.",
+      "I conceived and coded VeoVJ, a live audiovisual remixing instrument built around Google's Veo video model.\n\nEarly Veo generations came out as strange 6-second clips that felt half-dream, half-hallucination. I built a custom performance interface to trigger, blend, and beat-match those clips live to music on stage. Logo design by Jocelyn Zhao, motion graphics by Tiff Tedy.\n\nVeoVJ opened keynotes at Google Cloud Next, Google I/O, and Google Marketing Live across 7 shows on 3 continents. More than 30,000 people saw it live, alongside 6 million+ viewers online.",
     links: [],
     exhibition: 'Performed live at Google Cloud Next, Google I/O & Google Marketing Live',
   },
@@ -156,7 +156,7 @@ const PROJECTS = [
     workOrder: 9,
     image: '/assets/work/whatsyourvibe-anim.webp',
     description:
-      'For the Google I/O mainstage, Aaron Wade and I co-created and performed a completely live coding game show of Gemini Canvas. Challenged by a randomizer designed by Tania Lili, we built a poetic vintage camera app in minutes and beamed a QR code straight to the audience.',
+      "For the Google I/O mainstage, colleague Aaron Wade and I co-created and performed a live coding game show built around Gemini Canvas.\n\nSpinning a custom randomizer designed by Tania Lili, we took random creative constraints from the stage and coded a working, poetic vintage camera app from scratch in a few minutes. As soon as it compiled, we beamed a live QR code straight to the audience so everyone in the crowd could open the app on their phones.\n\nThe entire segment ran completely live without pre-recorded fallbacks.",
     links: [],
     exhibition: 'Performed live on Google I/O Mainstage',
   },
@@ -169,7 +169,7 @@ const PROJECTS = [
     image: '/assets/work/canvas30-poster.webp',
     heroVideo: '/assets/work/canvas30.mp4',
     description:
-      'In partnership with Google Developer Relations, I pioneered the #30DaysOfGeminiCanvas challenge—live "vibe-coding" one new generative toy or tool every day for 30 days to demystify rapid AI prototyping.',
+      "In partnership with Google Developer Relations, I ran #30DaysOfGeminiCanvas, live vibe-coding a new generative web tool or toy every single day for a month.\n\nEach day started with a blank Canvas prompt and ended with a working, shareable piece of software posted publicly. The goal was to push past polished marketing decks and show what one person could actually build, break, and ship in real time with the new API.",
     links: [
       {
         label: 'follow on twitter',
@@ -187,7 +187,7 @@ const PROJECTS = [
     isLarge: true,
     image: '/assets/work/countdownclock.webp',
     description:
-      'Art-directed and generated the keynote countdown for Google Cloud Next with Veo, and collaborated at Google Creative Lab to produce the seamless Google I/O 2025 opener—seen by over 7 million viewers combined.',
+      "I art-directed and generated the keynote countdown film for Google Cloud Next using Google's Veo video model.\n\nFollowing Cloud Next, I joined a small team at Google Creative Lab to produce the Google I/O 2025 countdown opener, stitching generated sequences into a single continuous countdown leading straight into the keynote.\n\nCombined, the two keynote openers were watched by over 7 million viewers.",
     links: [
       {
         label: 'Cloud Next Keynote',
@@ -212,7 +212,7 @@ const PROJECTS = [
       '/assets/work/handspew.webp',
     ],
     description:
-      'Two experimental Gemini 2.0 prototypes built at Google Creative Lab: Word-to-Code (generating p5.js visual sketches from the semantic meaning of words) and Handspew (a MediaPipe hand-puppet interface delivering live AI commentary on your surroundings).',
+      "Two experimental Gemini 2.0 prototypes I built at Google Creative Lab:\n\nWord-to-Code translates any word you type into a live p5.js visual sketch driven by its semantic meaning. Handspew uses MediaPipe hand tracking to turn your bare hand on webcam into a talking puppet that watches your room and delivers live AI commentary.\n\nBoth launched publicly on Hugging Face Spaces and Handspew was later featured inside the Viberary installation.",
     links: [
       {
         label: 'Word-to-Code',
@@ -233,7 +233,7 @@ const PROJECTS = [
     workOrder: 14,
     image: '/assets/work/doomers2.webp',
     description:
-      "Created the website doomers.fyi and developed Moral License—an AI-generated personalized moral absolution card—for Matthew Gasda's play about OpenAI's Sam Altman, helping sell out runs in NYC and SF.",
+      "DOOMERS is a play about OpenAI's Sam Altman written by Matthew Gasda.\n\nI built the show's official site, doomers.fyi, and created Moral License for its launch campaign. Visitors type in any ethically questionable decision and the AI issues a formal permission slip.\n\nThe campaign picked up press in The Guardian, Airmail News, and The Free Press, helping sell out theatrical runs in both New York and San Francisco.",
     links: [
       {
         label: 'doomers.fyi',
@@ -254,7 +254,7 @@ const PROJECTS = [
     workOrder: 15,
     image: '/assets/work/mesa.webp',
     description:
-      'Invited to MESA as a creative technologist and rapid prototyper, building 4 distinct working AI prototypes in 5 days under NDA for a specialized client board.',
+      "MESA invited me to join a rapid-prototyping sprint as a creative technologist and AI experimenter for a private client board.\n\nWorking under NDA, I designed, coded, and presented 4 distinct working AI prototypes in 5 days, taking each concept from an open prompt on Monday to live software in the boardroom by Friday.",
     links: [
       {
         label: 'Visit MESA',
@@ -271,7 +271,7 @@ const PROJECTS = [
     workOrder: 16,
     image: '/assets/work/genweather-anim.webp',
     description:
-      'Developed an official Multimodal Live API demo for Gemini 2.0 Flash Experimental that fetches live weather data and delivers forecasts in user-selected creative personas and visual styles.',
+      "I built an official Multimodal Live API demo for Google DeepMind's Gemini 2.0 Flash Experimental release.\n\nThe web app fetches live local weather data and uses the model's real-time audio and visual output to present the forecast in user-selected creative styles and personas.",
     links: [
       {
         label: 'Watch Demo',
@@ -288,7 +288,7 @@ const PROJECTS = [
     workOrder: 17,
     image: '/assets/work/artechouse.webp',
     description:
-      "Featured panelist at ARTECHOUSE's inaugural ART + TECH session in New York, discussing the intersection of art, AI, social media, and emerging creative technology.",
+      "Featured panelist for ARTECHOUSE's inaugural ART + TECH conversation in New York.\n\nI spoke alongside fellow artists and technologists about internet art, AI tools, social distribution, and building public software experiments outside traditional gallery walls.",
     links: [
       {
         label: 'View on Instagram',
@@ -305,7 +305,7 @@ const PROJECTS = [
     workOrder: 18,
     image: '/assets/work/parsons.gif?v=7',
     description:
-      "Served as visiting professor at Parsons School of Design in New York, teaching Introduction to JavaScript for Web Design as part of Simone Cutrí's Core Interaction studio.",
+      "Visiting professor at Parsons School of Design in New York, teaching Introduction to JavaScript for Web Design as part of Simone Cutr\u00ed's Core Interaction studio.\n\nI led lectures, code critiques, and hands-on workshops helping design students treat JavaScript and browser APIs as expressive studio materials.",
     links: [
       {
         label: 'Selected Slides',
@@ -326,7 +326,7 @@ const PROJECTS = [
       '/assets/work/fcukers2.webp',
     ],
     description:
-      'Original visuals coordinator and creative director for FCUKERS (co-directed with Maria Galebach), building custom live-coded video collage software and AR stage installations across major festival tours.',
+      "Original visuals coordinator and creative director for NYC electronic band FCUKERS, co-directed with Maria Galebach.\n\nI wrote custom live-coded video collage software and built AR stage installations that we performed and operated live on tour. We took the setup across major festival stages including Coachella, Governors Ball, SXSW, and Portola Festival.",
     links: [],
     exhibition: 'Performed live at Coachella, Governors Ball, SXSW & Portola Festival',
   },
@@ -342,7 +342,7 @@ const PROJECTS = [
       '/assets/work/nyt-chlomosexual.webp',
     ],
     description:
-      "Ongoing creative direction and live-coded visual identities for Chlomosexual Presents' multi-thousand attendee nightlife events across New York City.",
+      "Ongoing creative direction and live-coded visuals for Chlomosexual Presents, a New York nightlife series drawing thousands of attendees per party.\n\nSince January 2024, I have built a distinct visual identity and live-operated projection system for each event, covered in The New York Times.",
     links: [
       {
         label: 'Instagram',
@@ -360,7 +360,7 @@ const PROJECTS = [
     isCutout: true,
     image: '/assets/work/ready1-cutout.webp',
     description:
-      'Lead iOS developer (RealityKit / geolocation AR) for an augmented reality campus tour guide application acquired by Syracuse University.',
+      "Lead iOS developer for Ready Companion, a geolocation-based augmented reality campus tour app built with RealityKit.\n\nI engineered the core mobile AR architecture and spatial content triggers that anchored virtual tour guides across physical university grounds. The company and app were acquired by Syracuse University.",
     links: [],
     exhibition: null,
   },
@@ -372,7 +372,7 @@ const PROJECTS = [
     workOrder: 22,
     image: '/assets/work/aesthetic-computer.webp',
     description:
-      'Led development of Jeffrey Alan Scudder\'s "Happy Hands" series on Aesthetic.Computer—three hands-free gesture-controlled web and iOS experiences: Wave, Handtime, and Staka.',
+      "Led development of the \"Happy Hands\" series on Jeffrey Alan Scudder's Aesthetic.Computer, building three hands-free webcam and iOS works driven entirely by computer vision.\n\nThe suite includes Wave (gesture mapping), Handtime (camera-based hand communication), and Staka (a pinball game played completely without touching a keyboard or screen).",
     links: [
       { label: 'Wave', url: 'https://aesthetic.computer/wave' },
       { label: 'Handtime', url: 'https://aesthetic.computer/handtime' },
@@ -392,7 +392,7 @@ const PROJECTS = [
       '/assets/work/us2.webp',
     ],
     description:
-      'Collaborated with Uye Surana to build interactive AR "magic mirrors" celebrating diverse body types and body positivity for New York Fashion Week Fall and Spring 2023.',
+      "Collaborated with size-inclusive lingerie brand Uye Surana's head designer to build interactive AR \"magic mirrors\" for New York Fashion Week Fall and Spring 2023.\n\nGuests stepped up to custom-rigged runway mirrors that blended physical garments with live digital overlays built around body diversity.",
     links: [
       {
         label: 'Uye Surana',
@@ -410,7 +410,7 @@ const PROJECTS = [
     image: '/assets/work/iamb-poster.jpg',
     heroVideo: '/assets/work/iamb.mp4',
     description:
-      'Built a hands-free gesture fingerpainting web experience for IAMB literary magazine\'s third issue, "NOSTALGIA."',
+      "Built a hands-free webcam fingerpainting site for IAMB literary magazine's third issue, \"NOSTALGIA.\"\n\nInstead of a static table of contents, readers move their hands in front of their laptop camera to smear digital paint across the landing page.",
     links: [
       {
         label: 'Fingerpainting App',
@@ -428,7 +428,7 @@ const PROJECTS = [
     isFliers: true,
     image: '/assets/work/fliers-2x6.webp',
     description:
-      'Artist-in-residence at Pianos NYC on the Lower East Side, writing real-time audio-reactive live-coded visuals for bands and live music showcases.',
+      "Artist-in-residence at Pianos on New York's Lower East Side.\n\nAcross live music showcases, I wrote and performed real-time audio-reactive visuals coded live on stage behind touring and local NYC bands.",
     links: [
       {
         label: 'Pianos NYC',
@@ -446,7 +446,7 @@ const PROJECTS = [
     image: '/assets/work/cybermatuta-poster.jpg',
     heroVideo: '/assets/work/cybermatuta.mp4',
     description:
-      'Collaborated with a Berlin/Dutch footwear design team to create low-poly AR portals for 3D-printed footwear.',
+      "While living in Berlin, I collaborated with a Dutch footwear design team to build low-poly AR portals for their 3D-printed shoes.\n\nUsing Blender and SparkAR, I built spatial filters tied directly to the physical geometry of the shoes so wearers could trigger virtual scenes around their feet.",
     links: [
       {
         label: 'Instagram',
@@ -467,7 +467,7 @@ const PROJECTS = [
       '/assets/work/fit4u2.webp',
     ],
     description:
-      'Created a custom SparkAR + Blender try-on filter helping transgender individuals visualize specialized affirmation garments prior to purchase.',
+      "Partnered with Fit4U Solutions, a clothing company designing specialized apparel for transgender individuals experiencing body dysmorphia.\n\nI built a custom SparkAR and Blender virtual try-on filter so customers could preview how the garments fit and reshaped silhouettes before ordering.",
     links: [
       {
         label: 'Process Reel',
@@ -492,7 +492,7 @@ const PROJECTS = [
     image: '/assets/reel-face-grid.webp',
     imageSecondary: '/assets/reel-face-348pm.webp',
     description:
-      'I scraped 1,000 of the most-viewed talking-head videos on Instagram Reels and averaged their aligned faces into one synthetic talking head, five-face linen canvas clusters, and a life-size printable mask—exposing the narrow template rewarded by attention algorithms.',
+      "I scraped 1,000 of the most-viewed talking-head videos on Instagram Reels and aligned their faces into one averaged composite portrait.\n\nAlongside the single median talking head, I grouped creator clusters into five-face linen canvas prints and fabricated a life-size printable mask. Across the prints, stray auto-captions like \"3:48 pm\" and \"im like okay great love that for me\" linger like residue from the feed, showing how narrowly attention algorithms reward a single face and cadence.\n\nExhibited at Network Terminal during Peckham Digital in London.",
     links: [],
     exhibition: 'Exhibited at Network Terminal (Peckham Digital, London)',
   },
@@ -511,7 +511,7 @@ const PROJECTS = [
       '/assets/art/talent-pool-loupe.webp',
     ],
     description:
-      'Literalizing both the corporate phrase "talent pool" and the water used to cool AI data centers, I scraped 8,619 public portraits of US AI founders, engineers, and researchers across Y Combinator, GitHub, Hugging Face, and Wikidata and turned them into raw pigment for an endless real-time ocean wave.',
+      "TALENT POOL literalizes both the corporate phrase \"talent pool\" and the water used to cool AI data centers.\n\nI scraped 8,619 public portraits of US AI founders, engineers, and researchers across Y Combinator, GitHub, Hugging Face, and Wikidata. Using those faces as its sole color lookup table, a four-pass WebGL2 shader computes an endless ocean wave on a stretched 28-inch LCD bar monitor. Every pixel of light and foam comes verbatim from a real headshot.\n\nTouching any spot on the screen pauses the wave and opens a provenance loupe showing the exact RGB swatch and the person behind that pixel.",
     links: [],
     exhibition: null,
   },
@@ -527,7 +527,7 @@ const PROJECTS = [
       '/assets/art/webzempic-home.webp',
     ],
     description:
-      "The first web-based weight loss solution functioning like GLP-1 drugs by making eating feel impossible. Users launch the app while eating so the webcam monitors intake; once thresholds are met, a countdown triggers a curated feed of destabilizing imagery to kill the user's appetite.",
+      "The first web-based weight loss app modeled on GLP-1 drugs, built for people who cannot afford Ozempic.\n\nYou open Web-zempic while eating and let your webcam monitor every bite. Once you eat past a set limit, a countdown starts and drops a feed of unsettling, appetite-killing images onto your screen until you stop.\n\nExhibited at Matrix Systems (Metalabel x Glo) in New York.",
     links: [
       {
         label: 'webzempic.com',
@@ -549,7 +549,7 @@ const PROJECTS = [
       '/assets/art/everyday-scroll-anim.webp',
     ],
     description:
-      "Launched in August 2025 alongside Google's Nano Banana release, an autonomous daily pipeline ages a digital twin of me one day at a time inside an Instagram UI pastiche—part linguistic exercise in self-description, part meditative self-surveillance.",
+      "In August 2025, two things happened: I took a really good selfie, and Google shipped its native image model (Nano Banana) to the public for free.\n\nEvery day since, an automated pipeline feeds that same original photo back into the model and asks it to age me by one more day inside an Instagram-style feed. Writing the prompts has become a strange daily practice in self-surveillance, forcing me to describe my own face precisely enough for my digital twin to stay recognizable as she ages alongside the model.\n\nExhibited at nodes:ii (Artifice x Onassis ONX) in New York.",
     links: [
       {
         label: 'everyday.tina.zone',
@@ -573,7 +573,7 @@ const PROJECTS = [
       '/assets/ai-purity-shirt.webp',
     ],
     description:
-      'The Rice Purity Test is a storied freshman ritual… a puritanical scorecard for human hedonism. The AI Purity Test emerged in a climate where AI usage carries the same stigma—surpassing two million users on Twitter alongside custom hand-airbrushed secondhand dress shirts.',
+      "The Rice Purity Test is a classic freshman scorecard for human hedonism: Have you kissed a girl? Have you done meth?\n\nI built the AI Purity Test when using AI started carrying that same mix of secrecy, peer comparison, and guilty confession. You check off 100 increasingly unhinged AI habits to get your score.\n\nThe site went viral on Twitter and passed two million completions, alongside a limited run of hand-airbrushed secondhand dress shirts.",
     links: [
       {
         label: 'aipuritytest.org',
@@ -590,7 +590,7 @@ const PROJECTS = [
     artOrder: 6,
     image: '/assets/art/100-deep-breaths-anim.webp',
     description:
-      'One hundred silent video studies generated with Google Veo of AI-synthesized humans doing nothing except inhaling and exhaling—staging the uncanny threshold where simulated breathing becomes visceral.',
+      "One hundred silent video studies generated with Google Veo of synthetic people doing nothing except inhaling and exhaling.\n\nInspired by thispersondoesnotexist.com, the project strips AI video down to the barest sign of life. Watching a person who does not exist simply take a breath makes simulation feel unexpectedly intimate.",
     links: [
       {
         label: '100-deep-breaths.com',
@@ -607,7 +607,7 @@ const PROJECTS = [
     artOrder: 7,
     image: '/assets/art/rithm.webp',
     description:
-      'A live dating app that skips bios and curated prompts in favor of pure digital pheromones: upload screenshots of your Instagram Explore page as an algorithmic self-portrait to match with your scrollmate.',
+      "Mark Zuckerberg knows you better than your mother. He has watched every pause, like, and late-night scroll on Instagram for years, and that algorithm has made people insecure about hip dips, swayed elections, and minted millionaires.\n\nRithm.Love repurposes it for dating. Instead of writing a bio or pretending you love hiking, you upload screenshots of your Instagram Explore page as an honest algorithmic self-portrait and match with your scrollmate. Pure digital pheromones.\n\nExhibited at The Blanc and presented at New Museum DEMO.",
     links: [
       {
         label: 'rithm.love',
@@ -629,7 +629,7 @@ const PROJECTS = [
       '/assets/art/husband-3.webp',
     ],
     description:
-      'Inspired by ImageNet Roulette, this site uses a reasoning model with native image output to dream up what your future husband (or wife, breakfast, or job) looks like based on a selfie—exposing training priors through visual hallucination.',
+      "Upload a selfie and ask a reasoning model with native image output what your future husband (or wife, breakfast, or next job) looks like.\n\nInspired by Kate Crawford and Trevor Paglen's ImageNet Roulette, the site watches a multimodal reasoning model look at your face and dream up a life for you using its training priors and visual assumptions.\n\nPresented at Index Space x AI Residency in New York.",
     links: [
       {
         label: 'whatdoesmyhusbandlooklike.com',
@@ -651,7 +651,7 @@ const PROJECTS = [
     isWide: true,
     image: '/assets/art/fumble.webp',
     description:
-      'A response to AI dating concierges promising to go on dates for you so you never have to talk to 600 people—staging a future where autonomous agents flirt, fumble, and optimize human romance away while you watch.',
+      "Inspired by Bumble founder Whitney Wolfe Herd's pitch for AI \"dating concierges\" that would go on dates for you so you never have to talk to 600 people.\n\nFumble takes that pitch at its word, staging a dating app where autonomous agents flirt, misread each other, and optimize away the messy, human part of romance while you watch.",
     links: [
       {
         label: 'fumbledating.com',
@@ -672,7 +672,7 @@ const PROJECTS = [
       '/assets/art/say-one-more-thing.jpg',
     ],
     description:
-      'An email lottery where participants pour out an unsent confession to someone they miss under explicit odds: a 1-in-1,000,000 (0.0001%) chance of actual delivery. Over 5 million views and 10,000+ entries.',
+      "An email lottery where you write the unsent confession you still owe someone under explicit odds: a 1-in-1,000,000 (0.0001%) chance the message actually delivers.\n\nAlmost nothing ever sends, which turns out to be the reason people write honestly. Over 10,000 entries have been submitted and the project has passed 5 million views.\n\nExhibited at tiat in San Francisco and the Museum of Human Achievement in Austin.",
     links: [
       {
         label: 'say-one-more-thing.com',
@@ -689,7 +689,7 @@ const PROJECTS = [
     artOrder: 11,
     image: '/assets/art/supervitamin.webp',
     description:
-      'Inspired by an ex who swallowed 20 supplements at once and late-night manifestation YouTube—select every desire you want at the same time (dream job, new eye color, lottery win) and listen to the cacophony of overlapping subliminals.',
+      "My inspirations for SuperVitamin were: 1) an ex who swallowed a handful of 20 supplements at once, and 2) a phase where I listened to nearly an hour of YouTube manifestation videos every morning for a dream job.\n\nPatience is not my virtue. I built a menu where you check off every desire at the same time (dream job, new eye color, lottery win, nailing a backflip) and blast all the soothing subliminal audio tracks on top of each other.",
     links: [
       {
         label: 'tina.zone/vitamin',
@@ -706,7 +706,7 @@ const PROJECTS = [
     artOrder: 12,
     image: '/assets/art/enter.webp',
     description:
-      'Hand-sewn soft-sculpture installation for @pixelmouthnyc ("A rose for @Emily7213_lol") encapsulating viewers inside a cycling portal of live global webcams—sea cams, zoo animals, MIT’s cafeteria, UN meetings, bomb watches—while a gallery security camera watches the viewer.',
+      "A hand-sewn soft-sculpture installation made for @pixelmouthnyc (\"A rose for @Emily7213_lol\") at Grace Exhibition Space in New York.\n\nVisitors crawl inside a textile portal cycling through live global webcams: remote sea cameras, zoo animals, MIT's cafeteria, UN meetings, ASMR streams, and bomb watches. Meanwhile, a gallery security camera films the visitor inside, placing you on both sides of the feed.",
     links: [
       {
         label: 'Instagram',
@@ -724,7 +724,7 @@ const PROJECTS = [
     isPortrait: true,
     image: '/assets/art/fbmirrors-anim.webp',
     description:
-      'Collected hundreds of Facebook Marketplace secondhand mirror listings where sellers awkwardly ducked out of frame to hide their reflections, then ran the cropped frames through an AI image expander.',
+      "While trying to sell a mirror on Facebook Marketplace, I caught myself laughing at how awkwardly I was crouching to photograph it without appearing in the reflection.\n\nI dug through hundreds of secondhand mirror listings where sellers hid just outside the frame, then ran their photos through an AI image expander to fill in whoever was trying not to be seen.",
     links: [
       {
         label: 'Watch the Reel',
@@ -742,7 +742,7 @@ const PROJECTS = [
     isWide: true,
     image: '/assets/art/engagewithme.webp',
     description:
-      'Once my Instagram turned into a portfolio, strangers stopped deserving casual selfies for free. Engage with Me is an obstacle course of humiliating interactive tasks you must pass to unlock one old photo of me.',
+      "Once my Instagram turned into a portfolio for freelance work and software projects, I stopped posting casual selfies there.\n\nPartly it felt off-brand, and partly I decided strangers on the internet do not deserve my selfies for free. Engage with Me is an obstacle course of absurd browser tasks you have to pass before the site deems you worthy of unlocking one old picture of me.",
     links: [
       {
         label: 'tina.zone/engagewithme',
@@ -759,7 +759,7 @@ const PROJECTS = [
     artOrder: 15,
     image: '/assets/art/happy-hq.webp?v=6',
     description:
-      'Inspired by the smile-detection cameras Canon installed in its Chinese offices, I gated tina.zone with webcam emotion tracking and logged via Google Analytics whether visitors were actually enjoying their stay (150k+ visitors).',
+      "In 2021, Canon installed AI smile-detection cameras in its Chinese offices that only unlocked doors when employees smiled.\n\nI temporarily gated tina.zone with webcam emotion tracking wired to Google Analytics, logging live whether my 150,000+ visitors were smiling and actually enjoying their time on my site.",
     links: [
       {
         label: 'tina.zone/happytest',
@@ -777,7 +777,7 @@ const PROJECTS = [
     isLarge: true,
     image: '/assets/art/scanartist-models-opt.webp',
     description:
-      'With fast-fashion factories selling rendered images of garments before fabrication, I staged a NYFW SS24 runway show with zero real clothes—outfitting models in oversized AR tracking markers that revealed virtual outfits on audience cameras (200+ attendees).',
+      "Fast-fashion brands already sell 3D-rendered images of garments before they ever manufacture them.\n\nIn response, I staged a NYFW SS24 runway show with zero physical clothes. Models walked in oversized AR tracking markers, and the 200+ attendees had to hold up their phones to see the virtual garments appear in real time.",
     links: [
       {
         label: 'Write up',
@@ -794,7 +794,7 @@ const PROJECTS = [
     artOrder: 17,
     image: '/assets/art/distance-source-anim.webp',
     description:
-      '"I want the truth. Don\'t stray from the source." A diary entry that progressively obfuscates and scrambles itself the farther the reader\'s GPS coordinates are from where it was written.',
+      "\"I want the truth. Don't stray from the source.\"\n\nDistance From Source is a diary entry tied to the exact GPS coordinates in New York where I wrote it. The farther away you open the page, the more the text scrambles and redacts itself, leaving readers outside the city with fragments.",
     links: [
       {
         label: 'tina.zone/distancefromsource',
@@ -812,7 +812,7 @@ const PROJECTS = [
     isWide: true,
     image: '/assets/art/couch.webp',
     description:
-      'An HTML play in which two characters in love speak to each other across separate browser popup windows.',
+      "An HTML play in which two characters in love speak to each other across separate browser popup windows.\n\nStill a work in progress, mostly because I discovered Chrome refuses to run text-to-speech across two popups at the same time.",
     links: [
       {
         label: 'tina.zone/asheandru',
@@ -830,7 +830,7 @@ const PROJECTS = [
     isPortrait: true,
     image: '/assets/art/worship.webp',
     description:
-      'My first Node.js web app, made after a friend with COVID told me to "worship her through the screen." Upload a photo, generate a shareable candlelit shrine link, and let friends click to worship you harder and harder.',
+      "My first Node.js web app, built after a friend with COVID jokingly told me to \"worship her through the screen.\"\n\nUpload a photo to generate a custom candlelit shrine URL. Send the link to friends so they can click buttons to worship you harder and harder.",
     links: [
       {
         label: 'worshipme.tina.zone',
@@ -847,7 +847,7 @@ const PROJECTS = [
     artOrder: 20,
     image: '/assets/art/lovemeter.webp',
     description:
-      'A birthday web gift made for a friend navigating a breakup, reminding them that all the love they put out into the universe still exists inside them.',
+      "A birthday site I coded for a friend going through a breakup, reminding them that all the love they put out into the universe still exists inside them.",
     links: [
       {
         label: 'tina.zone/lovemeter',
@@ -1515,7 +1515,7 @@ function renderList(side) {
       <div class="list-info">
         <div>
           <h2 class="list-title"><span class="snap-mark">${p.title}, ${p.year}</span></h2>
-          <p class="list-desc"><span class="snap-mark">${p.description}</span></p>
+          ${String(p.description || '').split(/\n\n+/).map((para) => `<p class="list-desc"><span class="snap-mark">${para}</span></p>`).join('')}
         </div>
         <div class="list-bottom">
           ${linkHtml}
