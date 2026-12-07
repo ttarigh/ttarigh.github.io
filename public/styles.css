@@ -885,6 +885,19 @@ body[data-hover='art'] .tile[data-side='work'] {
   text-underline-offset: 0.16em;
 }
 
+.list-desc a,
+.exhibition-note a,
+.about-spec-val a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.list-desc a:hover,
+.exhibition-note a:hover,
+.about-spec-val a:hover {
+  opacity: 0.65;
+}
+
 .exhibition-note {
   display: inline-flex;
   align-items: center;

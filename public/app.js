@@ -1407,6 +1407,105 @@ const ABOUT_LIVE_URLS = [
   ['tina.zone/asheandru', 'https://tina.zone/asheandru'],
 ];
 
+const INLINE_ENTITY_LINKS = [
+  ['Shanti Escalante-De Mattei', 'https://sedpaz.substack.com/'],
+  ['Google Developer Relations', 'https://developers.google.com/'],
+  ['Museum of Human Achievement', 'https://themuseumofhumanachievement.com/'],
+  ['Parsons School of Design', 'https://www.newschool.edu/parsons/'],
+  ['Grace Exhibition Space', 'https://graceexhibitionspace.org/'],
+  ['Jeffrey Alan Scudder', 'https://jas.life/'],
+  ['Chlomosexual Presents', 'https://www.instagram.com/chlomosexual.presents/'],
+  ['The Do Lectures Wales', 'https://thedolectures.com/'],
+  ['Google Creative Lab', 'https://experiments.withgoogle.com/'],
+  ['Columbia University', 'https://www.columbia.edu/'],
+  ['Whitney Wolfe Herd', 'https://en.wikipedia.org/wiki/Whitney_Wolfe_Herd'],
+  ['Syracuse University', 'https://www.syracuse.edu/'],
+  ['Aesthetic.Computer', 'https://aesthetic.computer/'],
+  ['New Museum’s DEMO', 'https://www.demofestival.org/'],
+  ['Google Cloud Next', 'https://cloud.google.com/next'],
+  ['The New York Times', 'https://www.nytimes.com/'],
+  ['Wellesley College', 'https://www.wellesley.edu/'],
+  ['Portola Festival', 'https://www.portolamusicfestival.com/'],
+  ['Google DeepMind', 'https://deepmind.google/'],
+  ['New Museum DEMO', 'https://www.demofestival.org/'],
+  ['Fit4U Solutions', 'https://fit4usolutions.com/'],
+  ['Peckham Digital', 'https://peckhamdigital.org/'],
+  ['@pixelmouthnyc', 'https://pixelmouth.cargo.site/'],
+  ['Governors Ball', 'https://www.governorsballmusicfestival.com/'],
+  ['Karyn Nakamura', 'https://karynnakamura.com/'],
+  ['Matthew Gasda', 'https://matthewgasda.com/'],
+  ['Hayley Mortin', 'https://hayleymortin.com/'],
+  ['Trudy Painter', 'https://trudy.computer/'],
+  ['Triple Canopy', 'https://canopycanopycanopy.com/'],
+  ['Trevor Paglen', 'https://paglen.studio/'],
+  ['Kate Crawford', 'https://katecrawford.net/'],
+  ['The Free Press', 'https://www.thefp.com/'],
+  ['Zelia ZZ Tan', 'https://www.zeliazztan.com/'],
+  ['Paris Hilton', 'https://www.parishilton.com/'],
+  ['Jocelyn Zhao', 'https://jocelynzhao.com/'],
+  ['Simone Cutrí', 'https://simonecutri.com/'],
+  ['The Guardian', 'https://www.theguardian.com/'],
+  ['Airmail News', 'https://airmail.news/'],
+  ['José Guizar', 'https://joseguizar.com/'],
+  ['Cyber Matuta', 'https://www.instagram.com/cybermatuta/'],
+  ['Onassis ONX', 'https://www.onx.studio/'],
+  ['Index Space', 'https://www.index-space.org/'],
+  ['Uye Surana', 'https://www.uyesurana.com/'],
+  ['Aaron Wade', 'https://github.com/aaron-wade'],
+  ['Tania Lili', 'https://tanialili.com/'],
+  ['Code Kunst', 'https://www.duover.kr/codekunst'],
+  ['Feral File', 'https://feralfile.com/'],
+  ['ARTECHOUSE', 'https://www.artechouse.com/'],
+  ['TIAT Place', 'https://www.tiat.place/'],
+  ['Pianos NYC', 'https://pianosnyc.com/'],
+  ['Pianos NY', 'https://pianosnyc.com/'],
+  ['Google I/O', 'https://io.google/'],
+  ['Alex Chen', 'https://chenalexander.com/'],
+  ['Tiff Tedy', 'https://tifftedy.com/'],
+  ['Coachella', 'https://www.coachella.com/'],
+  ['Metalabel', 'https://www.metalabel.com/'],
+  ['The Blanc', 'https://www.theblanc.art/'],
+  ['The BOX NYC', 'https://theboxnyc.com/'],
+  ['Maya Man', 'https://mayaontheinter.net/'],
+  ['Artifice', 'https://artificenyc.org/'],
+  ['ARTnews', 'https://www.artnews.com/'],
+  ['FCUKERS', 'https://fcukers.net/'],
+  ['The BOX', 'https://theboxnyc.com/'],
+  ['Gibney', 'https://gibneydance.org/'],
+  ['Doobie', 'https://trydoobie.com/'],
+  ['Pianos', 'https://pianosnyc.com/'],
+  ['tiat', 'https://www.tiat.place/'],
+  ['Maya', 'https://mayaontheinter.net/'],
+  ['MESA', 'https://www.mesa.do/'],
+  ['IAMB', 'https://www.iamb.uk/'],
+  ['SXSW', 'https://www.sxsw.com/'],
+  ['Glo', 'https://www.glomodern.com/'],
+];
+
+const INLINE_ENTITY_MAP = new Map(INLINE_ENTITY_LINKS);
+const INLINE_ENTITY_REGEX = new RegExp(
+  `(?<![A-Za-z0-9@._])(${INLINE_ENTITY_LINKS.map(([label]) =>
+    label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  ).join('|')})(?![A-Za-z0-9_])`,
+  'g'
+);
+
+function linkifyCopy(html) {
+  if (!html) return '';
+  return String(html)
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (!part || part.startsWith('<')) return part;
+      return part.replace(INLINE_ENTITY_REGEX, (match) => {
+        const href = INLINE_ENTITY_MAP.get(match);
+        return href
+          ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${match}</a>`
+          : match;
+      });
+    })
+    .join('');
+}
+
 function renderDesktopAbout() {
   if (!desktopAbout) return;
   const linksHtml = `
@@ -1423,7 +1522,7 @@ function renderDesktopAbout() {
         <div class="about-spec-row">
           <div class="about-spec-key">CURRENT_ROLE</div>
           <div class="about-spec-val">
-            <strong>Senior Creative Technologist, Google Creative Lab (NYC)</strong>
+            <strong>${linkifyCopy('Senior Creative Technologist, Google Creative Lab (NYC)')}</strong>
             <span>Building experiments at the intersection of emerging technology and culture.</span>
           </div>
         </div>
@@ -1432,7 +1531,7 @@ function renderDesktopAbout() {
           <div class="about-spec-val">
             <span>Tina Tarighian is an artist whose practice moves between demo and spectacle, repurposing the formats of contemporary technology to examine what they do and what they reveal. Working in software, installation, and internet infrastructure, she builds inside the systems she examines, producing work that functions at scale and has reached millions.</span>
             <button type="button" class="about-bio-more-btn" id="bioLongerBtn">longer?</button>
-            <span class="about-bio-more" id="bioExtendedText" hidden>Her work has been exhibited at TIAT Place, San Francisco; Grace Exhibition Space, New York; Onassis ONX, New York; Peckham Digital, London; and in <em>Scan Artist</em> (2024), a solo performance in New York. She developed custom video collage software that debuted at Coachella, Governors Ball, Portola Festival, and SXSW, held a performance residency at Pianos NY, and has spoken at the New Museum’s DEMO, The Do Lectures Wales, and ARTECHOUSE.</span>
+            <span class="about-bio-more" id="bioExtendedText" hidden>${linkifyCopy('Her work has been exhibited at TIAT Place, San Francisco; Grace Exhibition Space, New York; Onassis ONX, New York; Peckham Digital, London; and in <em>Scan Artist</em> (2024), a solo performance in New York. She developed custom video collage software that debuted at Coachella, Governors Ball, Portola Festival, and SXSW, held a performance residency at Pianos NY, and has spoken at the New Museum’s DEMO, The Do Lectures Wales, and ARTECHOUSE.')}</span>
           </div>
         </div>
         <div class="about-spec-row" data-spec="statement">
@@ -1505,7 +1604,7 @@ function renderList(side) {
       : '';
 
     const exhibitHtml = p.exhibition
-      ? `<div class="exhibition-note"><span class="red-dot" aria-hidden="true"></span><span class="snap-mark">${p.exhibition}</span></div>`
+      ? `<div class="exhibition-note"><span class="red-dot" aria-hidden="true"></span><span class="snap-mark">${linkifyCopy(p.exhibition)}</span></div>`
       : '';
 
     const bottomHtml = linkHtml || exhibitHtml
@@ -1519,7 +1618,7 @@ function renderList(side) {
       <div class="list-info">
         <div>
           <h2 class="list-title"><span class="snap-mark">${p.title}, ${p.year}</span></h2>
-          ${String(p.description || '').split(/\n\n+/).map((para) => `<p class="list-desc"><span class="snap-mark">${para}</span></p>`).join('')}
+          ${String(p.description || '').split(/\n\n+/).map((para) => `<p class="list-desc"><span class="snap-mark">${linkifyCopy(para)}</span></p>`).join('')}
         </div>
         ${bottomHtml}
       </div>
