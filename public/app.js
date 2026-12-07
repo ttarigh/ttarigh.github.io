@@ -1637,7 +1637,7 @@ function getElementAspectRatio(el) {
 }
 
 function syncListMediaWidths() {
-  if (!listView || listView.hidden) return;
+  if (!listView) return;
   const rows = [...listView.querySelectorAll('.list-row')];
   if (!rows.length) return;
 
@@ -1649,13 +1649,17 @@ function syncListMediaWidths() {
     return;
   }
 
+  if (listView.hidden) return;
+
   const measureAndApply = () => {
     if (!listView || listView.hidden || isMobileViewport()) return;
     rows.forEach((row) => {
       const media = row.querySelector('.list-media');
-      const info = row.querySelector('.list-info');
-      if (!media || !info) return;
+      if (!media) return;
       if (
+        media.classList.contains('media-has-bar') ||
+        media.classList.contains('media-reel') ||
+        media.classList.contains('media-talent') ||
         media.classList.contains('media-cutout') ||
         media.classList.contains('media-wide') ||
         media.classList.contains('media-fliers')
@@ -1672,29 +1676,39 @@ function syncListMediaWidths() {
       const sumAr = ars.reduce((a, b) => a + b, 0) || 1.35;
 
       // Preserve exact aspect ratios across multi-image pairs/galleries
-      if (kids.length > 1 && !media.classList.contains('media-reel')) {
+      if (kids.length > 1) {
         kids.forEach((el, i) => {
           el.style.flex = `${ars[i].toFixed(4)} 1 0%`;
         });
       }
 
       const maxRatio = media.classList.contains('media-gallery')
-        ? 0.56
+        ? 0.64
         : media.classList.contains('media-pair')
-          ? 0.52
+          ? 0.59
           : media.classList.contains('media-large')
-            ? 0.50
-            : 0.45;
-      const maxW = Math.round(rowW * maxRatio);
-      const minW = Math.round(rowW * (media.classList.contains('media-portrait') ? 0.18 : 0.24));
-
-      media.style.width = `${Math.min(maxW, Math.round(rowW * 0.35))}px`;
-      const rowH = Math.ceil(Math.max(media.getBoundingClientRect().height, info.getBoundingClientRect().height));
-      const barEl = media.querySelector('.artnews-bar');
-      const barH = barEl ? barEl.getBoundingClientRect().height : 0;
-      const imgH = Math.max(40, rowH - barH);
-      const targetW = Math.max(minW, Math.min(maxW, Math.round(imgH * sumAr)));
+            ? 0.56
+            : 0.502;
+      const baseH = parseFloat(getComputedStyle(media).minHeight) || 200;
+      let targetW = Math.min(Math.round(rowW * maxRatio), Math.round(baseH * sumAr));
       media.style.width = `${targetW}px`;
+
+      // Prevent horizontal text clipping on edge-to-edge poster/UI cards when a row wraps taller
+      if (row.id === 'row-starquest-shotlist-manager-for-maya-man' && kids.length === 2) {
+        const rowH = Math.ceil(media.getBoundingClientRect().height);
+        const cardW = Math.round(rowH * ars[1]);
+        const slackW = Math.max(0, targetW - cardW);
+        if (slackW > 100) {
+          kids[0].style.flex = `${slackW} 1 0%`;
+          kids[1].style.flex = `${cardW} 1 0%`;
+        }
+      } else if (row.id === 'row-everyday' && kids.length === 3) {
+        const rowH = Math.ceil(media.getBoundingClientRect().height);
+        if (rowH > baseH) {
+          targetW = Math.min(Math.round(rowW * maxRatio), Math.round(rowH * sumAr));
+          media.style.width = `${targetW}px`;
+        }
+      }
     });
   };
 

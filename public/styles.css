@@ -720,7 +720,7 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-pair {
   width: auto;
-  max-width: 54%;
+  max-width: 59%;
   min-height: calc(20.0 * var(--u));
   height: auto;
   display: flex;
@@ -748,8 +748,8 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-gallery {
   width: auto;
-  max-width: 58%;
-  min-height: calc(19.5 * var(--u));
+  max-width: 64%;
+  min-height: calc(20.0 * var(--u));
   height: auto;
   display: flex;
   flex-direction: row;
@@ -775,7 +775,7 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-large {
   width: auto;
-  max-width: 52%;
+  max-width: 56%;
   min-height: calc(27.5 * var(--u));
   height: auto;
 }
