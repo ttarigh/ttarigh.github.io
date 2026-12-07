@@ -1627,94 +1627,7 @@ function renderList(side) {
     listView.appendChild(row);
   });
 
-  syncListMediaHeights();
 }
-
-function getMediaAspectRatio(media) {
-  const kids = [...media.querySelectorAll('img, video')];
-  if (!kids.length) return 1.35;
-  let totalAr = 0;
-  let valid = 0;
-  for (const el of kids) {
-    const w = el.tagName === 'VIDEO' ? el.videoWidth : el.naturalWidth;
-    const h = el.tagName === 'VIDEO' ? el.videoHeight : el.naturalHeight;
-    if (w > 0 && h > 0) {
-      totalAr += w / h;
-      valid++;
-    }
-  }
-  return valid > 0 ? totalAr : 1.35;
-}
-
-function syncListMediaHeights() {
-  if (!listView || listView.hidden) return;
-  const rows = [...listView.querySelectorAll('.list-row')];
-  if (!rows.length) return;
-
-  if (isMobileViewport()) {
-    rows.forEach((row) => {
-      const media = row.querySelector('.list-media');
-      if (media) {
-        media.style.height = '';
-        media.style.width = '';
-      }
-    });
-    return;
-  }
-
-  const measureAndApply = () => {
-    if (!listView || listView.hidden || isMobileViewport()) return;
-    rows.forEach((row) => {
-      const media = row.querySelector('.list-media');
-      const info = row.querySelector('.list-info');
-      if (!media || !info) return;
-      const rowW = row.clientWidth;
-      if (!rowW) return;
-
-      // Pass 1: estimate width from current/default ratio capped cleanly so text stays readable
-      const ar = getMediaAspectRatio(media);
-      const isWide = media.classList.contains('media-wide') || media.classList.contains('media-fliers');
-      const maxW = Math.round(rowW * (media.classList.contains('media-gallery') ? 0.46 : media.classList.contains('media-pair') ? 0.44 : 0.42));
-
-      media.style.height = '';
-      if (!isWide) {
-        media.style.width = `${Math.min(maxW, Math.round(rowW * 0.34))}px`;
-      } else {
-        media.style.width = '';
-      }
-
-      // Pass 2: read natural height of the text column, then match image height to text height
-      const textH = Math.ceil(info.getBoundingClientRect().height);
-      const barEl = media.querySelector('.artnews-bar');
-      const barH = barEl ? barEl.getBoundingClientRect().height : 0;
-      const imgH = Math.max(40, textH - barH);
-
-      if (!isWide) {
-        const targetW = Math.max(72, Math.min(maxW, Math.round(imgH * ar)));
-        media.style.width = `${targetW}px`;
-        // Re-read text height at the exact final media width so height matches 1:1
-        const finalTextH = Math.ceil(info.getBoundingClientRect().height);
-        media.style.height = `${finalTextH}px`;
-      } else {
-        media.style.height = `${textH}px`;
-      }
-    });
-  };
-
-  measureAndApply();
-  rows.forEach((row) => {
-    row.querySelectorAll('img, video').forEach((el) => {
-      if (el.dataset.syncBound) return;
-      el.dataset.syncBound = '1';
-      el.addEventListener('load', measureAndApply, { once: true });
-      el.addEventListener('loadedmetadata', measureAndApply, { once: true });
-    });
-  });
-}
-
-window.addEventListener('resize', () => {
-  requestAnimationFrame(syncListMediaHeights);
-});
 
 function syncMobileState(nextMode) {
   const mobile = isMobileViewport();
@@ -1845,7 +1758,6 @@ function setMode(nextMode, options = {}) {
     renderList(nextMode);
     mosaicView.hidden = true;
     listView.hidden = false;
-    syncListMediaHeights();
     if (denBanner) denBanner.hidden = nextMode !== 'den';
 
     if (!mobile && anchorRect && anchorId) {
