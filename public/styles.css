@@ -633,6 +633,8 @@ body[data-hover='art'] .tile[data-side='work'] {
 .list-media {
   width: auto;
   max-width: 50.2%;
+  min-height: calc(20.0 * var(--u));
+  height: auto;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
@@ -644,19 +646,23 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-has-bar {
   width: 35.06%;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
 }
 
 .list-media.media-reel {
   width: 29.5%;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
+  grid-auto-rows: 1fr;
 }
 
 .list-media.media-talent {
   width: 50.2%;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
 }
 
 .list-media.media-talent > img {
@@ -673,8 +679,10 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media > img,
 .list-media > video {
-  width: auto;
-  height: calc(20.0 * var(--u));
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0%;
   max-width: 100%;
   object-fit: cover;
   display: block;
@@ -682,32 +690,39 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-wide {
   width: 44%;
+  min-height: calc(20.0 * var(--u));
   height: auto;
+  justify-content: center;
 }
 
 .list-media.media-wide > img,
 .list-media.media-wide > video {
   width: 100%;
   height: auto;
+  flex: 0 0 auto;
   max-height: calc(20.0 * var(--u));
   object-fit: contain;
 }
 
 .list-media.media-portrait {
   width: auto;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
 }
 
 .list-media.media-portrait > img {
-  width: auto;
+  width: 100%;
   height: 100%;
+  min-height: 0;
+  flex: 1 1 0%;
   object-fit: cover;
 }
 
 .list-media.media-pair {
   width: auto;
-  max-width: 59%;
-  height: calc(20.0 * var(--u));
+  max-width: 54%;
+  min-height: calc(20.0 * var(--u));
+  height: auto;
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -719,8 +734,9 @@ body[data-hover='art'] .tile[data-side='work'] {
 .list-media.media-pair > video {
   width: auto;
   height: 100%;
+  min-height: 0;
   min-width: 0;
-  flex: 0 1 auto;
+  flex: 1 1 0%;
   object-fit: cover;
   display: block;
 }
@@ -732,8 +748,9 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-gallery {
   width: auto;
-  max-width: 64%;
-  height: calc(19.5 * var(--u));
+  max-width: 58%;
+  min-height: calc(19.5 * var(--u));
+  height: auto;
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -745,7 +762,9 @@ body[data-hover='art'] .tile[data-side='work'] {
 .list-media.media-gallery > video {
   width: auto;
   height: 100%;
-  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 0%;
   object-fit: cover;
   display: block;
 }
@@ -756,13 +775,16 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-large {
   width: auto;
-  max-width: 56%;
-  height: calc(27.5 * var(--u));
+  max-width: 52%;
+  min-height: calc(27.5 * var(--u));
+  height: auto;
 }
 
 .list-media.media-large > img {
-  width: auto;
+  width: 100%;
   height: 100%;
+  min-height: 0;
+  flex: 1 1 0%;
   max-width: 100%;
   object-fit: cover;
 }
@@ -770,13 +792,16 @@ body[data-hover='art'] .tile[data-side='work'] {
 .list-media.media-fliers {
   width: 56%;
   max-width: 58%;
+  min-height: 0;
   height: auto;
+  justify-content: center;
   background: transparent;
 }
 
 .list-media.media-fliers > img {
   width: 100%;
   height: auto;
+  flex: 0 0 auto;
   aspect-ratio: 1980 / 760;
   max-width: 100%;
   object-fit: contain;
@@ -785,19 +810,24 @@ body[data-hover='art'] .tile[data-side='work'] {
 
 .list-media.media-cutout {
   width: auto;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
+  justify-content: center;
 }
 
 .list-media.media-cutout > img {
   width: auto;
-  height: 100%;
+  height: calc(18.8 * var(--u));
+  min-height: 0;
+  flex: 0 0 auto;
   object-fit: contain;
   padding: calc(0.6 * var(--u)) 0 calc(0.6 * var(--u)) calc(0.6 * var(--u));
 }
 
 .list-media.media-nails {
   width: auto;
-  height: calc(20.0 * var(--u));
+  min-height: calc(20.0 * var(--u));
+  height: auto;
   align-items: flex-start;
   justify-content: flex-end;
   padding-left: calc(0.8 * var(--u));
@@ -807,6 +837,7 @@ body[data-hover='art'] .tile[data-side='work'] {
   width: auto;
   height: 90%;
   max-height: calc(18 * var(--u));
+  flex: 0 0 auto;
   object-fit: contain;
   object-position: left bottom;
   padding: 0;

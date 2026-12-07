@@ -1627,6 +1627,93 @@ function renderList(side) {
     listView.appendChild(row);
   });
 
+  syncListMediaWidths();
+}
+
+function getElementAspectRatio(el) {
+  const w = el.tagName === 'VIDEO' ? el.videoWidth : el.naturalWidth;
+  const h = el.tagName === 'VIDEO' ? el.videoHeight : el.naturalHeight;
+  return w > 0 && h > 0 ? w / h : 1.35;
+}
+
+function syncListMediaWidths() {
+  if (!listView || listView.hidden) return;
+  const rows = [...listView.querySelectorAll('.list-row')];
+  if (!rows.length) return;
+
+  if (isMobileViewport()) {
+    rows.forEach((row) => {
+      const media = row.querySelector('.list-media');
+      if (media) media.style.width = '';
+    });
+    return;
+  }
+
+  const measureAndApply = () => {
+    if (!listView || listView.hidden || isMobileViewport()) return;
+    rows.forEach((row) => {
+      const media = row.querySelector('.list-media');
+      const info = row.querySelector('.list-info');
+      if (!media || !info) return;
+      if (
+        media.classList.contains('media-cutout') ||
+        media.classList.contains('media-wide') ||
+        media.classList.contains('media-fliers')
+      ) {
+        media.style.width = '';
+        return;
+      }
+
+      const rowW = row.clientWidth;
+      if (!rowW) return;
+
+      const kids = [...media.querySelectorAll('img, video')];
+      const ars = kids.map(getElementAspectRatio);
+      const sumAr = ars.reduce((a, b) => a + b, 0) || 1.35;
+
+      // Preserve exact aspect ratios across multi-image pairs/galleries
+      if (kids.length > 1 && !media.classList.contains('media-reel')) {
+        kids.forEach((el, i) => {
+          el.style.flex = `${ars[i].toFixed(4)} 1 0%`;
+        });
+      }
+
+      const maxRatio = media.classList.contains('media-gallery')
+        ? 0.56
+        : media.classList.contains('media-pair')
+          ? 0.52
+          : media.classList.contains('media-large')
+            ? 0.50
+            : 0.45;
+      const maxW = Math.round(rowW * maxRatio);
+      const minW = Math.round(rowW * (media.classList.contains('media-portrait') ? 0.18 : 0.24));
+
+      media.style.width = `${Math.min(maxW, Math.round(rowW * 0.35))}px`;
+      const rowH = Math.ceil(Math.max(media.getBoundingClientRect().height, info.getBoundingClientRect().height));
+      const barEl = media.querySelector('.artnews-bar');
+      const barH = barEl ? barEl.getBoundingClientRect().height : 0;
+      const imgH = Math.max(40, rowH - barH);
+      const targetW = Math.max(minW, Math.min(maxW, Math.round(imgH * sumAr)));
+      media.style.width = `${targetW}px`;
+    });
+  };
+
+  measureAndApply();
+  rows.forEach((row) => {
+    row.querySelectorAll('img, video').forEach((el) => {
+      if (el.dataset.syncBound) return;
+      el.dataset.syncBound = '1';
+      el.addEventListener('load', measureAndApply, { once: true });
+      el.addEventListener('loadedmetadata', measureAndApply, { once: true });
+    });
+  });
+}
+
+window.addEventListener('resize', () => {
+  requestAnimationFrame(syncListMediaWidths);
+});
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => requestAnimationFrame(syncListMediaWidths));
 }
 
 function syncMobileState(nextMode) {
@@ -1758,6 +1845,7 @@ function setMode(nextMode, options = {}) {
     renderList(nextMode);
     mosaicView.hidden = true;
     listView.hidden = false;
+    syncListMediaWidths();
     if (denBanner) denBanner.hidden = nextMode !== 'den';
 
     if (!mobile && anchorRect && anchorId) {
