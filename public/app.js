@@ -32,7 +32,7 @@ const PROJECTS = [
     tileClass: 'tile-viberary',
     image: '/assets/viberary.webp',
     description:
-      "A touchscreen app library and installation I built at Google Creative Lab for Cannes.\n\nInstead of burying generative web experiments inside a links list, we built a dedicated Electron and Node kiosk that lets visitors browse apps off a shelf like records. The collection includes vibe-coded Gemini experiments by Jos\u00e9 Guizar, Trudy Painter, Alex Chen, and my own webcam puppet piece, Handspew.\n\nI engineered the shared application shell, local proxy architecture, and multi-model fallback routing so the kiosk could run live in physical spaces without leaking keys or dropping out on bad venue Wi-Fi.",
+      "A touchscreen app library and installation I built at Google Creative Lab for Cannes.\n\nInstead of burying generative web experiments inside a links list, we built a kiosk that lets visitors browse apps off a shelf like records. The collection includes vibe-coded Gemini experiments by Jos\u00e9 Guizar, Trudy Painter, Alex Chen, and my own webcam puppet piece, Handspew.",
     links: [],
     exhibition: null,
   },
@@ -46,7 +46,7 @@ const PROJECTS = [
     tileClass: 'tile-paris',
     image: '/assets/paris-vivid.webp?v=6',
     description:
-      "For Android's global \"Sliving with Android\" campaign with Paris Hilton, I wrote, pitched, and engineered Iconic Ideas, an ADHD-friendly, gamified task organizer built with Gemini Canvas.\n\nI worked directly with Paris's team across multiple rounds of product notes, building voice-to-task completion, archive workflows, subtags, and custom sparkle mechanics inside Canvas. Alongside leading the software build, I co-starred opposite Paris Hilton in the 7-minute launch film.\n\nThe campaign ran across android.com/paris, YouTube, and the Google Keyword blog, pulling over 5 million views in under 72 hours and 6 million+ in press reach.",
+      "For Android's global \"Sliving with Android\" campaign with Paris Hilton, I wrote, pitched, and engineered Iconic Ideas, an ADHD-friendly, gamified task organizer built with Gemini Canvas.\n\nI worked directly with Paris's team to design and ship the app, and co-starred opposite her in the 7-minute launch film. The campaign ran across android.com/paris, YouTube, and the Google Keyword blog.",
     links: [
       {
         label: 'iconic vibe coding',
@@ -67,7 +67,7 @@ const PROJECTS = [
     isNails: true,
     image: '/assets/nails-cutout.webp',
     description:
-      "A short-form social concept I wrote, directed, and prototyped for the official Gemini channels.\n\nThe piece grew out of NailTech, an AI nail-art try-on concept I co-pitched internally at Google. By treating 3D press-on nails as live visual prompts for Gemini's multimodal camera and Nano Banana image tools, we bridged beauty culture and consumer AI without making it feel like an ad.\n\nThe reel crossed well outside tech feeds and passed 30 million views, later sparking follow-up work with Google DeepMind on real-time live video try-on.",
+      "A short-form social concept I wrote, directed, and prototyped for the official Gemini channels.\n\nBy treating 3D press-on nails as live visual prompts for Gemini's multimodal camera and Nano Banana image tools, we bridged beauty culture and consumer AI without making it feel like an ad. The reel crossed well outside tech feeds and passed 30 million views.",
     links: [
       {
         label: 'watch!',
@@ -132,7 +132,7 @@ const PROJECTS = [
       '/assets/work/starquest-cropped.webp',
     ],
     description:
-      "A custom web-based shotlist and prompt management tool I built for artist Maya Man during the production of StarQuest, her generative performance-lecture on youth competitive dance culture.\n\nAs the piece scaled across dozens of AI-generated characters and multi-scene narrative arcs, standard spreadsheets broke down. I built Maya a dedicated production backend to organize character prompts, review generated dancer clips, and track scene continuity.\n\nI also helped pitch the project internally ahead of its premiere at Gibney with Triple Canopy and Feral File.",
+      "A custom web-based shotlist and prompt management tool I built for artist Maya Man during the creation of StarQuest, her generative performance-lecture on youth competitive dance culture.\n\nAs the piece scaled across dozens of AI-generated characters and multi-scene narrative arcs, standard spreadsheets broke down. I built Maya a dedicated production backend to organize character prompts, review generated dancer clips, and track scene continuity ahead of its premiere at Gibney with Triple Canopy and Feral File.",
     links: [],
     exhibition: 'Premiered at Gibney with Triple Canopy & Feral File',
   },
@@ -156,7 +156,7 @@ const PROJECTS = [
     workOrder: 9,
     image: '/assets/work/whatsyourvibe-anim.webp',
     description:
-      "For the Google I/O mainstage, colleague Aaron Wade and I co-created and performed a live coding game show built around Gemini Canvas.\n\nSpinning a custom randomizer designed by Tania Lili, we took random creative constraints from the stage and coded a working, poetic vintage camera app from scratch in a few minutes. As soon as it compiled, we beamed a live QR code straight to the audience so everyone in the crowd could open the app on their phones.\n\nThe entire segment ran completely live without pre-recorded fallbacks.",
+      "For the Google I/O mainstage, colleague Aaron Wade and I co-created and performed a live coding game show built around Gemini Canvas.\n\nSpinning a custom randomizer designed by Tania Lili, we took random creative constraints from the stage and coded a working, poetic vintage camera app from scratch in a few minutes. As soon as it compiled, we beamed a live QR code straight to the audience so everyone in the crowd could open the app on their phones.\n\nThe entire segment ran live on stage.",
     links: [],
     exhibition: 'Performed live on Google I/O Mainstage',
   },
@@ -169,7 +169,7 @@ const PROJECTS = [
     image: '/assets/work/canvas30-poster.webp',
     heroVideo: '/assets/work/canvas30.mp4',
     description:
-      "In partnership with Google Developer Relations, I ran #30DaysOfGeminiCanvas, live vibe-coding a new generative web tool or toy every single day for a month.\n\nEach day started with a blank Canvas prompt and ended with a working, shareable piece of software posted publicly. The goal was to push past polished marketing decks and show what one person could actually build, break, and ship in real time with the new API.",
+      "In partnership with Google Developer Relations, I ran #30DaysOfGeminiCanvas, live vibe-coding a new generative web tool or toy every single day for a month.\n\nEach day started with a blank Canvas prompt and ended with a working, shareable piece of software posted publicly. The goal was to show what one person could actually build and ship in real time with the new API.",
     links: [
       {
         label: 'follow on twitter',
@@ -254,7 +254,7 @@ const PROJECTS = [
     workOrder: 15,
     image: '/assets/work/mesa.webp',
     description:
-      "MESA invited me to join a rapid-prototyping sprint as a creative technologist and AI experimenter for a private client board.\n\nWorking under NDA, I designed, coded, and presented 4 distinct working AI prototypes in 5 days, taking each concept from an open prompt on Monday to live software in the boardroom by Friday.",
+      "MESA invited me to join a rapid-prototyping sprint as a creative technologist and AI experimenter for a private client board.\n\nWorking under NDA, I designed, coded, and presented 4 distinct working AI prototypes in 5 days, taking each concept from initial prompt to live software.",
     links: [
       {
         label: 'Visit MESA',
